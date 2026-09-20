@@ -1,0 +1,39 @@
+NAME
+Michael O. Adeyemi
+CONTACT
+(415) 555-2381 | m.adeyemi@techpro.com | linkedin.com/in/michaeladeyemi | San Francisco, CA
+SUMMARY
+Results‑driven Technical Lead with 9 years of experience designing and delivering high‑performance, cloud‑native e‑commerce microservices. Expert in Java/Spring Boot, container orchestration (Docker/Kubernetes), AWS, and event‑driven architectures. Proven ability to lead cross‑functional teams, reduce system latency, and maintain 99.99% uptime for high‑traffic platforms.
+SKILLS
+Java (8‑17), Spring Boot, Spring Cloud, RESTful APIs, GraphQL  
+Microservices architecture, API gateway (Kong, AWS API Gateway)  
+Docker, Kubernetes, Helm, AWS (EC2, ECS, EKS, RDS, S3)  
+CI/CD pipelines (Jenkins, GitLab CI, ArgoCD)  
+Message brokers (Apache Kafka, RabbitMQ)  
+Databases: PostgreSQL, MySQL, MongoDB, Redis  
+Monitoring & logging: Prometheus, Grafana, ELK stack  
+OAuth2/JWT, security best practices, PCI‑DSS compliance  
+Agile/Scrum, technical leadership, mentoring, system design
+EXPERIENCE
+Technical Lead – ShopSphere (e‑commerce) | San Francisco, CA | 2021‑Present
+• Lead a 6‑person engineering team in the design, development, and operation of a microservices platform serving 5 M+ monthly active users.  
+• Architected migration of a legacy monolith to 12 domain‑specific microservices, cutting average response time by 35 % and enabling horizontal scaling.  
+• Designed and implemented an API gateway using Kong, streamlining request routing, rate limiting, and authentication across services.  
+• Built CI/CD pipelines with Jenkins and GitLab CI, reducing deployment frequency from bi‑weekly to multiple daily releases.  
+• Orchestrated container workloads on AWS EKS, achieving 99.99 % uptime and automated rollbacks for zero‑downtime deployments.  
+• Partnered with product and data teams to rollout a real‑time inventory system backed by Kafka, decreasing stock‑out incidents by 40 %.  
+• Mentored junior engineers, conducted regular code reviews, and introduced performance‑testing frameworks (Gatling) that identified bottlenecks pre‑production.
+
+Senior Software Engineer – ShopSphere | San Francisco, CA | 2017‑2021
+• Developed core microservices for product catalog, pricing, and order management using Java 11, Spring Boot, and JPA.  
+• Integrated payment processing with Stripe and PayPal, ensuring PCI‑DSS compliance and reducing transaction failures to <0.1 %.  
+• Implemented event‑driven architecture using Kafka, enabling asynchronous order fulfillment and improving throughput by 25 %.  
+• Optimized database queries on PostgreSQL, resulting in 20 % faster read times for high‑traffic product searches.  
+• Collaborated with DevOps to containerize services with Docker, facilitating local development and consistent CI environments.
+
+Software Engineer – TechVentures (SaaS) | Austin, TX | 2015‑2017
+• Built RESTful APIs for a multi‑tenant SaaS platform using Java 8 and Spring MVC.  
+• Designed and maintained MySQL schemas, including migration scripts and data‑replication strategies.  
+• Automated testing with JUnit and Mockito, raising code coverage from 55 % to 80 %.
+EDUCATION
+B.S. Computer Science – University of California, Berkeley | 2015

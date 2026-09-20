@@ -1,0 +1,33 @@
+NAME
+Sofia Rivera
+
+CONTACT
+Email: sofia.rivera@email.com
+Phone: (555) 123-4567
+Location: Dallas, TX
+
+SUMMARY
+Data analyst with 4 years of experience driving actionable insights for a national retail chain. Proficient in Python and Tableau to clean, model, and visualize data, delivering clear narratives that support strategic decision‑making and operational improvements. Recognized for reducing reporting cycle time and enhancing sales forecasting accuracy.
+
+SKILLS
+- Python (pandas, NumPy, SciPy)
+- Tableau dashboards and visualizations
+- SQL and relational database management
+- Data cleaning and ETL processes
+- Statistical analysis and hypothesis testing
+- Retail analytics and KPI development
+- Automated reporting and scheduling
+- Data storytelling and stakeholder communication
+
+EXPERIENCE
+Data Analyst | MegaMart Retail Group | Dallas, TX  
+January 2020 – Present  
+- Managed end‑to‑end data pipelines for POS and inventory systems, processing >10 TB of transaction data monthly.  
+- Developed interactive Tableau dashboards that tracked sales performance, stock levels, and customer traffic, used by regional managers for weekly reviews.  
+- Implemented Python scripts to automate data validation, cutting manual data‑entry errors by 30% and saving ~200 hours annually.  
+- Conducted segmentation analysis that identified top‑performing store locations, leading to targeted marketing initiatives that increased foot traffic by 12% in the analyzed quarter.  
+- Produced weekly executive reports summarizing key metrics, enabling faster inventory reallocation decisions and reducing stock‑outs by 8%.
+
+EDUCATION
+Bachelor of Science in Business Analytics | University of Texas at Dallas | 2015‑2019
+- Graduated with honors; capstone project: predictive model for seasonal inventory demand.

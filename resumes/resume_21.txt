@@ -1,0 +1,29 @@
+NAME
+Aisha Rahman
+CONTACT
+Phone: (555) 123-4567
+Email: aisha.rahman@email.com
+LinkedIn: linkedin.com/in/ahmedarahman
+Location: Ottawa, ON, Canada
+SUMMARY
+Full Stack Developer with 3 years of experience building secure web applications using Django and React for government clients. Adept at translating policy requirements into scalable software solutions, ensuring compliance with accessibility and data protection standards.
+SKILLS
+Languages: Python, JavaScript, HTML5, CSS3
+Frameworks: Django, Django REST Framework, React, Redux
+Tools: Git, Docker, Jenkins, PostgreSQL, AWS
+Government Knowledge: GCcore, TBS Standards, WCAG 2.1, Privacy Impact Assessments
+EXPERIENCE
+Full Stack Developer, Digital Services Branch, Government of Ontario
+Jan 2022 – Present
+- Developed and maintained a citizen-facing portal for service requests using Django and React, serving over 50,000 users monthly.
+- Implemented role‑based access control and encryption at rest to meet OPS security guidelines.
+- Collaborated with policy analysts to convert legislative updates into functional specifications, reducing deployment cycle by 20%.
+- Automated CI/CD pipelines with Jenkins and Docker, cutting release time from days to hours.
+Junior Web Developer, Municipal IT Office, City of Halifax
+Jun 2020 – Dec 2021
+- Built internal tracking applications with Django admin interfaces, improving data entry efficiency for public works.
+- Created responsive dashboards with React and Chart.js for real‑time monitoring of infrastructure projects.
+- Conducted accessibility audits and remediated WCAG violations across legacy sites.
+EDUCATION
+Bachelor of Computer Science, Dalhousie University
+Graduated: 2020

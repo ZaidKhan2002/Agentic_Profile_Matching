@@ -1,0 +1,15 @@
+NAME
+Mikhail Ivanovich Sokolov
+CONTACT
++1-555-123-4567 | mihail.sokolov@email.com | linkedin.com/in/mihail-sokolov
+SUMMARY
+Android mobile developer with 6 years of experience building scalable educational applications for an edtech company, specializing in Kotlin, clean architecture, and user‑centric UI design.
+SKILLS
+Kotlin, Android SDK, Jetpack Compose, Clean Architecture, RESTful APIs, Firebase, CI/CD (GitHub Actions), Unit & UI testing, Agile Scrum, Version control (Git), Material Design, Performance optimization
+EXPERIENCE
+Mobile Developer – EduTech Solutions, San Francisco, CA (2018‑2024)
+- Developed and maintained Android educational apps using Kotlin and Jetpack Compose for 200k+ users.
+- Implemented clean architecture and modular design, reducing bug rates by 25%.
+- Integrated Firebase for real‑time data sync and analytics, and set up CI/CD pipelines with GitHub Actions.
+EDUCATION
+B.S. Computer Science – University of Washington, Seattle, WA (2014‑2018)

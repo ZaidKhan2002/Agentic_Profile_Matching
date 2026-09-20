@@ -1,0 +1,17 @@
+NAME
+Elena Sofia Alvarez
+CONTACT
+(512) 345-6789 | elena.alvarez@email.com | Austin, TX | linkedin.com/in/elenasofiaalvarez
+SUMMARY
+Recent B.S. in Data Science graduate with hands-on experience in data cleaning, SQL querying, and Power BI visualization. Completed academic projects involving dataset analysis, statistical modeling, and interactive dashboard development. Eager to launch a career as a Data Analyst and contribute analytical skills to drive data-informed decision-making.
+SKILLS
+Microsoft Excel (Advanced) · SQL · Power BI · Python (Pandas, NumPy) · Statistical Analysis · Data Visualization · Git / GitHub
+EXPERIENCE
+Academic Data Analysis Projects | University of Texas at Austin | Sep 2022 – May 2024
+• Cleaned and transformed datasets using SQL and Python, increasing data processing efficiency by 30%
+• Designed and deployed interactive dashboards in Power BI to track key performance indicators
+• Performed descriptive and inferential statistics for capstone research, presenting findings to faculty and industry partners
+EDUCATION
+Bachelor of Science in Data Science
+University of Texas at Austin, TX
+Graduated May 2024

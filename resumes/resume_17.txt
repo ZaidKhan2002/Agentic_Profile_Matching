@@ -1,0 +1,15 @@
+NAME
+Ethan Rourke
+CONTACT
+San Francisco, CA | (415) 555-0198 | ethan.rourke@email.com | linkedin.com/in/ethanrourke
+SUMMARY
+iOS Developer with 6 years of experience building consumer-facing mobile applications in the travel industry. Specialized in Swift and SwiftUI, focused on creating intuitive booking interfaces and seamless travel itineraries. Passionate about optimizing app performance and delivering exceptional user experiences.
+SKILLS
+Swift, SwiftUI, UIKit, Core Data, Combine, RESTful APIs, JSON parsing, Xcode, Agile methodology, Offline caching
+EXPERIENCE
+Senior iOS Developer | Wanderlust Apps Inc. | San Francisco, CA | Jan 2020 - Present
+Led development of a global travel booking application using SwiftUI and Combine. Optimized view rendering to reduce UI load times by 20%. Collaborated with cross-functional teams to implement a new itinerary builder feature, improving user retention by 15%.
+iOS Developer | TripSearcher Technologies | Seattle, WA | Jun 2017 - Dec 2019
+Developed core features for a hotel and flight search engine using Swift and UIKit. Integrated third-party APIs for real-time pricing and availability. Implemented offline caching using Core Data to allow users to access booking details without internet connectivity.
+EDUCATION
+Bachelor of Science in Computer Science | University of Washington | Seattle, WA | Graduated 2017

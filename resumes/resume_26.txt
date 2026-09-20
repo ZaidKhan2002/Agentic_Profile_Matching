@@ -1,0 +1,26 @@
+NAME
+Mateo Alvarez
+CONTACT
+Phone: (555) 123-4567
+Email: mateo.alvarez@email.com
+LinkedIn: linkedin.com/in/mateoalvarez
+Location: Austin, TX
+SUMMARY
+Backend developer with 7 years of experience designing and maintaining high‑performance Ruby on Rails services for online marketplaces. Proven ability to improve system scalability, reduce latency, and lead feature delivery from concept to production. Passionate about clean code, test‑driven development, and mentoring junior engineers.
+SKILLS
+Ruby on Rails, PostgreSQL, Redis, Docker, AWS (EC2, RDS, S3), Sidekiq, RESTful APIs, GraphQL, RSpec, TDD, CI/CD (GitHub Actions), Git, Linux, Agile/Scrum
+EXPERIENCE
+SwapSphere, Austin, TX – Senior Backend Developer
+Jan 2021 – Present
+- Architected a microservice‑based payment processing system that increased transaction throughput by 40%.
+- Refactored legacy monolith components into modular Rails engines, cutting deployment time from 45 minutes to 12 minutes.
+- Mentored a team of 4 developers, establishing code review standards and reducing production bugs by 25%.
+SwapSphere, Austin, TX – Backend Developer
+Mar 2018 – Dec 2020
+- Developed core marketplace features including product search, inventory sync, and user authentication using Rails 6.
+- Implemented caching strategies with Redis that lowered average API response time from 320ms to 150ms.
+- Integrated third‑party shipping APIs and automated webhook handling, expanding seller coverage to 12 new regions.
+EDUCATION
+Bachelor of Science in Computer Science
+University of Texas at Austin, Austin, TX
+Graduated: May 2017

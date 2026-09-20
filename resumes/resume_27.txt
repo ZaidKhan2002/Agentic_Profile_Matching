@@ -1,0 +1,40 @@
+NAME
+Alexandra Reyes
+CONTACT
+(555) 867-5309 | alexandra.reyes@email.com | New York, NY | linkedin.com/in/alexandra-reyes
+SUMMARY
+Security Engineer with 3 years of experience specializing in penetration testing, secure code review, and automation using Python. Proven ability to identify and remediate vulnerabilities within banking environments while ensuring compliance with PCI‑DSS, SOC 2, and other regulatory standards. Adept at integrating security into the software development lifecycle and communicating risk to senior leadership.
+SKILLS
+- Penetration testing: web, network, API, mobile (Burp Suite, Metasploit, Nmap, OWASP ZAP)
+- Python scripting: automation of vulnerability scans, data parsing, reporting
+- Security tools: Nessus, Qualys, Splunk, QRadar, Snort
+- Cloud security: AWS (IAM, GuardDuty, Security Hub)
+- Application security: SAST/DAST, threat modeling, secure SDLC
+- Regulatory compliance: PCI‑DSS, SOX, GLBA, SOC 2
+- Incident response and forensics
+- Network security: firewalls, IDS/IPS, VPN
+- Strong communication and cross‑team collaboration
+EXPERIENCE
+Security Engineer – First Federal Bank, New York, NY
+2022 – Present
+• Lead penetration tests for internal and external assets, including web applications, APIs, and ATM networks, identifying critical vulnerabilities and providing remediation guidance.
+• Developed Python scripts to automate repetitive vulnerability scans, reducing manual effort by 30% and increasing test coverage.
+• Conduct secure code reviews and threat modeling for new digital banking products, ensuring compliance with PCI‑DSS and SOC 2.
+• Participated in incident response activities, performing root‑cause analysis and implementing controls to prevent recurrence.
+• Collaborated with DevOps to embed security checks into CI/CD pipelines, achieving continuous security validation.
+• Presented risk assessments to senior management, resulting in approved budget for security tooling upgrades.
+
+Junior Security Analyst – TechSecure Solutions, New York, NY
+2020 – 2022
+• Performed vulnerability assessments and penetration tests for mid‑size financial clients, documenting findings in compliance with regulatory requirements.
+• Created Python‑based reporting tools that automated data extraction and generated executive‑level summaries.
+• Assisted in the deployment and tuning of IDS/IPS and SIEM solutions, improving threat detection accuracy.
+• Conducted security awareness training for client staff, enhancing overall security posture.
+EDUCATION
+Bachelor of Science in Computer Science, Minor in Cybersecurity
+New York University, New York, NY
+Graduated 2020
+CERTIFICATIONS
+- Offensive Security Certified Professional (OSCP) – 2023
+- Certified Ethical Hacker (CEH) – 2022
+- CompTIA Security+ – 2021

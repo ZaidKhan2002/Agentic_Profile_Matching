@@ -1,0 +1,21 @@
+
+
+NAME
+Avery Chen
+CONTACT
+Phone: (555) 123-4567
+Email: avery.chen@email.com
+Location: Chicago, IL
+SUMMARY
+Data Scientist with two years of experience in the insurance industry, specializing in predictive modeling using Python and scikit-learn. Focus on risk assessment and pricing optimization.
+SKILLS
+Python, scikit-learn, pandas, numpy, SQL, machine learning, statistical modeling, data visualization, insurance analytics
+EXPERIENCE
+Data Scientist, InsureTech Solutions, Chicago, IL
+June 2022 – Present
+- Developed predictive models for claim severity and frequency using scikit-learn.
+- Collaborated with actuarial team to translate model insights into pricing strategies.
+- Automated data pipelines with Python, improving model training efficiency by 30%.
+EDUCATION
+M.S. in Data Science, University of Illinois, Chicago
+Graduated May 2022

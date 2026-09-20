@@ -1,0 +1,44 @@
+NAME
+Marcus Eduardo Renteria
+
+CONTACT
+Houston, TX | marcus.renteria@email.com | (832) 555-0147 | LinkedIn: /in/marcusrenteria-de
+
+SUMMARY
+Data Engineer with 5 years of experience designing and maintaining scalable data pipelines in fast-paced e-commerce environments. Proven expertise in Apache Spark, Apache Airflow, and Python, with a strong focus on optimizing data workflows for product analytics, inventory management, and customer behavior modeling.
+
+SKILLS
+Languages & Frameworks: Python, SQL, PySpark, Scala (basic)
+Big Data & Orchestration: Apache Spark, Apache Airflow, Hadoop, Kafka, Databricks
+Data Warehousing: Snowflake, BigQuery, Amazon Redshift, Delta Lake
+Cloud Platforms: AWS (S3, Glue, Lambda, EMR), GCP, Azure
+Databases: PostgreSQL, MySQL, MongoDB, Elasticsearch
+Other Tools: Docker, Terraform, Git, dbt, Tableau, Looker
+Methodologies: ETL/ELT design, data modeling (star schema, slowly changing dimensions), CI/CD for data pipelines
+
+EXPERIENCE
+Data Engineer II — Mercado Logistics Partners | Houston, TX
+April 2022 – Present
+- Design and maintain 80+ production Airflow DAGs orchestrating daily ingestion of 2TB+ of e-commerce order, fulfillment, and returns data into a Snowflake data warehouse.
+- Rebuilt the core product catalog enrichment pipeline using PySpark on EMR, reducing end-to-end processing time from 6.5 hours to 38 minutes while cutting compute costs by 62%.
+- Implemented Kafka-based streaming pipeline for real-time cart abandonment events, enabling a 14% lift in remarketing campaign recovery.
+- Introduced dbt for transformation-layer testing and documentation, which reduced production data incidents by roughly half within two quarters.
+- Partnered with analytics engineering to standardize dimensional modeling conventions across 12 downstream datasets.
+
+Data Engineer — TrendVault Retail | Austin, TX
+August 2019 – April 2022
+- Built Python and Spark jobs to reconcile daily inventory movements across 4 warehouse systems and the Shopify storefront API, closing a longstanding stockout discrepancy issue.
+- Migrated legacy cron-based ETL scripts to Airflow, improving visibility, retry handling, and on-time SLA delivery from 82% to 99.4%.
+- Developed an internal data quality framework (schema checks, null profiling, freshness alerts) that flagged 300+ bad records per day before they reached BI dashboards.
+- Authored Terraform modules to provision Airflow environments on AWS ECS, cutting new-environment setup time from several days to under 45 minutes.
+
+Junior Data Engineer — NorthStar Marketplace | Remote
+July 2018 – August 2019
+- Wrote Python ETL scripts to consolidate vendor sales data from CSV, JSON, and REST API sources into PostgreSQL for the finance analytics team.
+- Supported senior engineers in debugging Spark jobs and optimizing shuffle-heavy stages on a 12-node cluster.
+- Automated weekly KPI reporting, saving the analytics team roughly 9 hours of manual effort each week.
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of Texas at San Antonio, San Antonio, TX
+Graduated May 2018 | GPA: 3.7/4.0

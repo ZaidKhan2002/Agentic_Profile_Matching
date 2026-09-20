@@ -1,0 +1,25 @@
+TITLE
+Frontend Developer
+
+COMPANY
+[Insert Company Name]
+
+REQUIRED_SKILLS
+React, JavaScript, TypeScript, HTML5, CSS3, Git
+
+EXPERIENCE_REQUIRED
+2+ years of professional frontend development experience, preferably in an e-commerce environment.
+
+RESPONSIBILITIES
+Develop and maintain responsive user interfaces for our e-commerce platform.
+Translate design wireframes into high-quality, reusable code.
+Optimize web applications for maximum speed and scalability.
+Collaborate with backend developers to integrate APIs and ensure seamless data flow.
+Troubleshoot and debug issues to improve the customer shopping experience.
+
+QUALIFICATIONS
+Proven experience building complex web applications using React.
+Strong command of modern JavaScript and TypeScript.
+Understanding of e-commerce workflows and web performance optimization.
+Ability to work effectively in an agile team environment.
+Strong problem-solving skills and attention to detail.

@@ -1,0 +1,23 @@
+NAME
+Alex Martinez
+
+CONTACT
+alex.martinez@email.com | 555-123-4567 | GitHub.com/alexmartinez | LinkedIn.com/in/alexmartinez
+
+SUMMARY
+Recent Computer Science graduate with hands-on experience in Linux administration, Docker containerization, and CI/CD pipelines through academic projects and self‑studied labs. Eager to apply DevOps principles to improve deployment reliability and automation.
+
+SKILLS
+Linux (Ubuntu/CentOS), Bash scripting, Docker, Docker Compose, Git, GitHub Actions, basic Kubernetes, AWS EC2, Python, YAML, monitoring (Prometheus/Grafana basics)
+
+EXPERIENCE
+Capstone Project – DevOps Automation Lab (University)
+- Built a CI/CD pipeline using GitHub Actions to build, test, and deploy a Dockerized web app to an AWS EC2 instance.
+- Configured Ubuntu servers with SSH hardening, firewall rules, and automated updates via Ansible playbooks.
+- Monitored container health with Prometheus and Grafana dashboards.
+
+EDUCATION
+Bachelor of Science in Computer Science
+State University, Cityville
+Graduated: May 2024
+GPA: 3.4/4.0

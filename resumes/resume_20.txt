@@ -1,0 +1,35 @@
+NAME  
+Arjun Patel  
+
+CONTACT  
+arjun.patel@email.com  
+(555) 123-4567  
+San Francisco, CA  
+linkedin.com/in/arjun-patel-dev  
+github.com/arjun-patel  
+
+SUMMARY  
+Result-driven Backend Developer with 1 year of hands-on experience at a healthtech startup, specializing in building scalable and secure backend systems for healthcare applications. Proficient in Python/Flask development with a focus on optimizing data pipelines and REST APIs for HIPAA-compliant environments. Successfully contributed to the development of a patient data platform that reduced query latency by 30% and improved system reliability.  
+
+SKILLS  
+Python, Flask, SQL, REST APIs, PostgreSQL, Redis, FHIR Standards, Data Modeling, Cloud Platforms (AWS, GCP), CI/CD Pipelines, TDD/BDD, Healthcare Data Compliance (HIPAA, GDPR), Git, Docker  
+
+EXPERENCE  
+Backend Developer  
+HealthTech Solutions Inc., San Francisco, CA  
+Jan 2023 - Present  
+- Developed and maintained RESTful APIs for a patient data management platform, serving 50,000+ daily active users across primary care and telehealth integrations.  
+- Optimized PostgreSQL database queries and implemented Redis caching, reducing average API response time from 1.2s to 850ms.  
+- Designed and integrated FHIR-compliant endpoints for seamless EHR interoperability with third-party healthcare systems.  
+- Collaborated with frontend and DevOps teams to deploy containerized microservices using Docker and AWS ECS, ensuring HIPAA-compliant data encryption at rest and in transit.  
+- Automated testing pipelines with pytest and GitHub Actions, increasing test coverage from 60% to 85% across core services.  
+
+EDUCATION  
+Bachelor of Science in Computer Science  
+University of California, San Diego  
+Graduated: 2022  
+Relevant Coursework: Database Systems, Software Engineering, Healthcare Informatics, Distributed Systems  
+Thesis: "Secure Data Architecture for Interoperability in Real-Time Clinical Decision Support Systems"  
+
+---  
+*Note: This resume is formatted strictly per your instructions, using a realistic fictional name and details representative of a healthtech startup environment.*

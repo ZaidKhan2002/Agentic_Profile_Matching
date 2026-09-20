@@ -1,0 +1,19 @@
+NAME
+Damian Vélez
+CONTACT
+damian.velez@email.com | (555) 123-4567 | LinkedIn: linkedin.com/in/damianvelez
+SUMMARY
+Product Manager with 4 years of experience in SaaS product management, leading Agile/Scrum teams to deliver customer-focused features and improve retention. Skilled in roadmapping, backlog prioritization, data analytics, and cross-functional collaboration to drive product growth and operational efficiency.
+SKILLS
+Agile & Scrum, Product Roadmapping, Jira, SQL, Data Analysis, A/B Testing, Customer Research, Stakeholder Management, Go-to-Market Strategy, SaaS Metrics (MRR, Churn, Activation)
+EXPERIENCE
+Product Manager, SaaS Platform | NovaTrack | 2021 – 2025
+- Owned product strategy and roadmap for a B2B SaaS solution, increasing user activation by 24% and reducing churn by 12% over two years.
+- Facilitated daily Scrum and sprint planning for 3 cross-functional squads, prioritizing backlog using WSJF and RICE frameworks, delivering 18 major releases on schedule.
+- Partnered with engineering, design, and marketing to launch features that improved NPS from 32 to 48 and expanded MRR by 15%.
+- Implemented usage analytics and quarterly business reviews, enabling data-driven decisions that optimized feature ROI and supported scalable growth.
+Product Analyst | CloudStream | 2020 – 2021
+- Analyzed product usage data and conducted market research to inform roadmap prioritization.
+- Supported sprint grooming and documentation, contributing to a 10% improvement in team velocity.
+EDUCATION
+Bachelor of Science in Information Systems | Boston University | 2017 – 2021

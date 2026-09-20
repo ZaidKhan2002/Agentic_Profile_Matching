@@ -1,0 +1,23 @@
+NAME
+Liam O'Connor
+CONTACT
+Phone: +1 (415) 555-0198
+Email: liam.oconnor@email.com
+Location: San Francisco, CA
+SUMMARY
+Seasoned Solutions Architect with nine years of experience designing and delivering cloud‑native architectures on AWS and Azure for enterprise clients. Proven track record of leading migration projects, optimizing costs, and guiding teams through secure, scalable solutions. Expertise spans end‑to‑end solution design, DevOps automation, and strategic advisory in consulting environments.
+SKILLS
+Cloud platforms – AWS (EC2, S3, Lambda, RDS, DynamoDB, ECS/EKS), Azure (VM, AKS, Cosmos DB, Functions)
+Architecture & Design – Microservices, Serverless, Hybrid Cloud, Disaster Recovery
+DevOps & Automation – Terraform, Ansible, CI/CD pipelines (GitLab, Jenkins)
+Security & Compliance – IAM, KMS, VPC, SOC2, ISO 27001
+Project Management – Agile, Scrum, Stakeholder Communication
+Other – Cost modeling, Performance tuning, Governance frameworks
+EXPERIENCE
+Senior Solutions Architect – BrightWave Consulting (2020 – Present)
+Led cloud transformation for Fortune 500 customers, migrating legacy workloads to AWS and Azure while achieving over 30% cost reduction. Designed resilient microservice architectures using serverless functions and container orchestration on EKS. Delivered end‑to‑end security reviews and compliance certifications for multi‑region deployments. Managed cross‑functional teams, providing technical strategy and client‑facing presentations.
+Lead Cloud Engineer – Nexus Tech Solutions (2015 – 2020)
+Architected and operated hybrid cloud environments for a SaaS product, integrating on‑prem data centers with public cloud services. Implemented CI/CD pipelines with Terraform and GitLab, cutting deployment time by 40%. Guided migration of more than 150 applications to AWS, ensuring 99.95% uptime and meeting strict service level agreements.
+EDUCATION
+Bachelor of Science in Computer Science, University of Washington, Seattle, WA (2015)
+Master of Science in Information Technology, Georgia Institute of Technology, Atlanta, GA (2017)

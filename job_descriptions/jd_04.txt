@@ -1,0 +1,20 @@
+TITLE: DevOps Engineer
+COMPANY: CloudScale Solutions
+REQUIRED_SKILLS: AWS, Kubernetes, Docker
+EXPERIENCE_REQUIRED: 4+ years in DevOps or Site Reliability Engineering
+RESPONSIBILITIES:
+- Design, implement, and manage AWS‑based infrastructure for SaaS products
+- Deploy, scale, and monitor containerized applications using Kubernetes and Docker
+- Automate CI/CD pipelines with tools such as Jenkins, GitLab CI, or GitHub Actions
+- Maintain infrastructure as code using Terraform or CloudFormation
+- Monitor system performance, troubleshoot incidents, and ensure high availability
+- Collaborate with development teams to improve release velocity and reliability
+- Enforce security best practices and compliance controls across cloud environments
+QUALIFICATIONS:
+- Bachelor’s degree in Computer Science, Engineering, or related field (or equivalent experience)
+- Strong proficiency with AWS services (EC2, S3, RDS, IAM, VPC, etc.)
+- Hands‑on experience managing Kubernetes clusters and Docker containers
+- Scripting skills in Bash, Python, or similar languages
+- Familiarity with monitoring/logging stacks (Prometheus, Grafana, ELK, CloudWatch)
+- Excellent problem‑solving abilities and communication skills
+- Ability to work effectively in an agile, fast‑paced SaaS environment

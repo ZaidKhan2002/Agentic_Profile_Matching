@@ -1,0 +1,44 @@
+NAME
+Evelyn Rose Martinez
+
+CONTACT
+Phone: (555) 123-4567
+Email: evelyn.martinez@email.com
+Location: San Francisco, CA
+
+SUMMARY
+Recent B.S. in Computer Science graduate with a strong foundation in Java and C++ programming. Experienced in building desktop and web applications through academic projects and open‑source contributions. Eager to apply solid algorithmic knowledge and collaborative skills in a professional software engineering role.
+
+SKILLS
+Programming Languages: Java, C++, Python, JavaScript, SQL
+Frameworks/Libraries: Spring Boot, React, Node.js, JUnit, Boost
+Tools & Platforms: Git, Maven, Gradle, IntelliJ IDEA, Visual Studio Code, Linux
+Concepts: Data Structures, Algorithms, Object-Oriented Design, RESTful APIs, Unit Testing
+Soft Skills: Problem Solving, Teamwork, Communication, Time Management
+
+EXPERIENCE
+Student Assistant – Computer Science Lab
+University of California, Berkeley  
+Sep 2022 – Jun 2024  
+- Assisted faculty and peers with debugging and optimization of Java and C++ code.  
+- Organized weekly coding workshops for undergraduate students.  
+- Maintained lab equipment inventory and documented standard operating procedures.
+
+Capstone Project – Real‑Time Chat Application
+Team of 4, UC Berkeley  
+Jan 2024 – May 2024  
+- Designed and implemented a cross‑platform chat client using Java Swing for the UI and C++ for networking backend, achieving sub‑50ms latency in local tests.  
+- Integrated JSON messaging via a Node.js server, enabling real‑time message delivery.  
+- Conducted unit testing with JUnit and performed code reviews to improve maintainability.
+
+Open Source Contributor – Boost Libraries
+Boost.org  
+Jun 2023 – Aug 2023  
+- Fixed memory leak in Boost.Asio sample code, improving robustness for new contributors.  
+- Submitted pull request with comprehensive test suite; changes merged into the development branch.
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of California, Berkeley  
+Graduated: May 2024  
+Relevant Coursework: Data Structures, Algorithms, Software Engineering, Database Systems, Computer Networks, Operating Systems.

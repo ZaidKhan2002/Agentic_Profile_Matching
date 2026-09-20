@@ -1,0 +1,53 @@
+NAME
+Rajiv Menon-Choudhury
+
+CONTACT
+San Francisco, CA | (415) 555-2849 | rajiv.menon.choudhury@protonmail.com | linkedin.com/in/rmenonchoudhury
+
+SUMMARY
+Cloud Engineer with 5 years of experience designing and operating large-scale media streaming infrastructure on Google Cloud Platform. Specialized in Kubernetes orchestration, live and on-demand video delivery pipelines, and cost-optimized multi-region deployments. Comfortable owning services end-to-end, from Terraform provisioning through to on-call incident response.
+
+SKILLS
+GCP (Compute Engine, GKE, Cloud Storage, Pub/Sub, Cloud CDN, Media Live, Transcoder API)
+Kubernetes, Helm, ArgoCD, Istio
+Terraform, Ansible, Pulumi
+Go, Python, Bash
+Prometheus, Grafana, OpenTelemetry, Cloud Logging
+FFmpeg, HLS, DASH, CMAF, DRM (Widevine)
+Linux, GitLab CI, GitHub Actions, SRE practices
+
+EXPERIENCE
+Cloud Engineer II
+Streamline Media Group, San Francisco, CA
+January 2023 - Present
+- Operate a GKE-based video processing fleet (40+ clusters across us-central1, europe-west1, asia-southeast1) ingesting roughly 18TB of live broadcast feed per day.
+- Led migration of the on-demand transcoding pipeline from AWS MediaConvert to GCP Transcoder API, reducing per-job cost by 34% and cutting average processing latency from 6m20s to under 90s.
+- Designed a multi-cluster failover topology with global HTTP(S) Load Balancer and Cloud CDN that kept live streams online through a full us-central1-b zone outage in March 2024.
+- Built a custom autoscaler in Go that scales GKE node pools based on Pub/Sub backlog depth, removing roughly $11k/month in idle capacity during off-peak windows.
+- Mentored two junior engineers and serve as secondary on-call for the streaming platform team.
+
+Cloud Engineer
+NimbusCast Networks, Remote (Austin, TX)
+August 2021 - December 2022
+- Deployed and maintained the company's first production Kubernetes platform on GKE, migrating 14 microservices from a legacy VM-based stack with zero customer-visible downtime.
+- Authored the internal Terraform module library used by 6 engineering teams; reduced new environment provisioning time from ~3 days to under 45 minutes.
+- Implemented Widevine and FairPlay DRM integration for premium OTT content, working closely with the playback client team.
+- Wrote runbooks and chaos test scenarios (using Litmus) for live origin failover and encoder pool degradation.
+
+Junior DevOps Engineer
+PixelHaus Studios, Los Angeles, CA
+July 2020 - July 2021
+- Managed GCP project billing, IAM, and base networking for a small post-production studio migrating workloads from on-prem.
+- Automated build pipelines in GitLab CI for a Node.js and Python media asset service.
+- First responder for infrastructure tickets during business hours.
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of California, Davis
+Graduated June 2020, GPA 3.78
+
+Relevant Coursework: Distributed Systems, Computer Networks, Operating Systems, Database Systems
+
+CERTIFICATIONS
+Google Cloud Professional Cloud Architect (2023)
+Certified Kubernetes Administrator (CKA) (2022)

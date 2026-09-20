@@ -1,0 +1,19 @@
+NAME
+Julian Vance
+CONTACT
+julian.vance@email.com | 555-019-8374 | San Francisco, CA
+SUMMARY
+Frontend Developer with 6 years of experience building scalable enterprise software solutions. Specialized in Angular and TypeScript with a strong focus on performance optimization, state management, and delivering complex UI architectures for large-scale user bases.
+SKILLS
+Angular, TypeScript, JavaScript (ES6+), HTML5, CSS3, Sass, RxJS, NgRx, RESTful APIs, GraphQL, Webpack, Jest, Cypress, CI/CD, Git, Agile
+EXPERIENCE
+Senior Frontend Developer at TechSphere Solutions (2021 - Present)
+Led the migration of a legacy internal CRM to Angular 16, improving page load times by 35 percent.
+Developed reusable component libraries using TypeScript and RxJS, adopted across 4 enterprise product teams.
+Implemented end-to-end testing using Cypress, reducing post-deployment defects by 20 percent.
+Frontend Developer at DataNet Systems (2018 - 2021)
+Built and maintained data visualization dashboards for enterprise clients using Angular and D3.js.
+Collaborated with backend teams to integrate RESTful APIs, handling large data sets efficiently.
+Participated in code reviews and mentored junior developers in Angular best practices.
+EDUCATION
+Bachelor of Science in Computer Science, University of California, Davis (2014 - 2018)

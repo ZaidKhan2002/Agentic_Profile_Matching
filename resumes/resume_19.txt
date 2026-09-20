@@ -1,0 +1,15 @@
+NAME
+Maren Okonkwo
+CONTACT
+m.okonkwo@email.com, (206) 555-0199, linkedin.com/in/marenokonkwo, Seattle, WA
+SUMMARY
+Site Reliability Engineer with 8 years of experience architecting resilient cloud infrastructure on AWS using Kubernetes and Terraform. Focused on automating deployments, improving system reliability, and optimizing incident response times.
+SKILLS
+Kubernetes, Terraform, AWS, Helm, Prometheus, Grafana, CI/CD pipelines, Linux, Python, Ansible
+EXPERIENCE
+Senior Site Reliability Engineer, CloudForge Solutions, 2020 - Present (4 years)
+Led the migration of microservices to AWS EKS using Terraform and Helm. Reduced deployment times by 40% and established SLOs using Prometheus and Grafana. Implemented automated incident response playbooks to minimize system downtime.
+Site Reliability Engineer, DataVault Systems, 2016 - 2020 (4 years)
+Automated infrastructure provisioning with Terraform and managed Kubernetes clusters to support a 3x increase in application traffic. Monitored system health and optimized resource allocation to maintain 99.9% uptime.
+EDUCATION
+Bachelor of Science in Computer Science, University of Washington, 2016

@@ -1,0 +1,17 @@
+NAME
+Maya Torres
+CONTACT
+Phone: (555) 123-4567 | Email: maya.torres@email.com | LinkedIn: linkedin.com/in/mayatorres | New York, NY
+SUMMARY
+Frontend Developer with 3 years of experience building responsive, high‑performance web applications for a media company. Skilled in Vue.js and TypeScript, with a strong eye for UI/UX and collaboration across content and backend teams.
+SKILLS
+Vue.js, TypeScript, JavaScript (ES6+), HTML5, CSS3 (Sass), UI/UX Design, Responsive Design, Git, Agile Methodologies, RESTful APIs, Webpack/Vite, Jest, Cypress, Accessibility (WCAG), Component Libraries (Storybook)
+EXPERIENCE
+Frontend Developer, XYZ Media Group, New York, NY — Jan 2021 – Present
+- Developed and maintained interactive web applications using Vue.js and TypeScript for news and video streaming platforms.
+- Implemented a component library with Storybook, cutting UI development time by 30%.
+- Optimized performance, achieving 20% faster page load times through code splitting and lazy loading.
+- Integrated dynamic content via RESTful APIs, working closely with content editors and backend engineers.
+- Conducted code reviews and mentored junior developers in best practices and modern front‑end workflows.
+EDUCATION
+Bachelor of Science in Computer Science, State University of New York, Albany, NY — Graduated May 2018

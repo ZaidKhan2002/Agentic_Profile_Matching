@@ -1,0 +1,16 @@
+NAME
+Aarav Patel
+CONTACT
+aarav.patel@email.com | +1 (555) 123-4567 | linkedin.com/in/aaravpatel
+SUMMARY
+Backend Developer with 2 years of experience building high‑performance Go services and PostgreSQL data layers for a fintech startup, focusing on scalability, security, and API design.
+SKILLS
+Go, PostgreSQL, RESTful APIs, Microservices, Docker, Kubernetes, CI/CD (GitHub Actions), Linux, AWS, Git, Agile development
+EXPERIENCE
+Backend Engineer, FinEdge Solutions — Jan 2022 – Present
+- Designed and implemented RESTful APIs in Go handling 10k+ RPS, reducing latency by 30%
+- Developed PostgreSQL schemas and optimized queries, improving data retrieval speed by 25%
+- Integrated Docker containers and automated CI/CD pipelines, enabling daily deployments
+- Collaborated with product and security teams to implement compliance and fraud detection features
+EDUCATION
+B.S. Computer Science, University of California, Berkeley — 2021

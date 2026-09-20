@@ -1,0 +1,60 @@
+NAME
+Rajesh Venkatesh Iyer
+
+CONTACT
+Austin, Texas | rajesh.v.iyer@protonmail.com | (512) 555-4187 | LinkedIn: linkedin.com/in/rv-iyer-distributed
+
+SUMMARY
+Principal Engineer with 12 years of experience designing and operating large-scale distributed systems in the telecommunications sector. Deep expertise in Java/JVM internals, high-throughput messaging, and carrier-grade platform reliability. Proven track record leading cross-functional teams, modernizing legacy OSS/BSS stacks, and reducing infrastructure costs while improving SLAs. Comfortable bridging architecture and hands-on implementation across multi-petabyte environments.
+
+SKILLS
+Languages: Java (8–21), Kotlin, Python, Go (working), SQL
+Distributed Systems: Kafka, RabbitMQ, gRPC, ZooKeeper, Cassandra, Redis, Hazelcast
+Frameworks: Spring Boot, Netty, Micronaut, Akka
+Infrastructure: Kubernetes, Docker, Helm, Terraform, AWS, OpenStack, Prometheus, Grafana
+Telecom Domain: Diameter/SIGTRAN, SIP, 5G Core (SBA, NRF, AMF), OSS/BSS, CDR/Mediation, CDR billing pipelines
+Practices: Event-driven architecture, CQRS, circuit breakers, saga patterns, SRE, chaos testing
+Leadership: Technical roadmaps, mentoring, design review, incident command, stakeholder communication
+
+EXPERIENCE
+
+Principal Engineer
+Lumenstream Communications, Austin, TX
+March 2019 – Present
+- Lead platform architecture for the real-time charging and policy control system supporting 40M+ subscribers across two regional carriers.
+- Designed and shipped an event-sourced mediation layer on Kafka and Cassandra that replaced a legacy Oracle-based stack, cutting CDR processing latency from 12 seconds to under 800ms.
+- Architected migration of policy enforcement functions to a 5G SBA-compliant service mesh using Spring Boot, gRPC, and Istio; led cutover with zero customer-visible outages.
+- Reduced cloud spend by 28% year-over-year through right-sizing Kubernetes workloads and introducing tiered storage for long-term CDR retention.
+- Mentor four senior engineers; run the monthly distributed systems reading group and architecture review forum.
+
+Senior Software Engineer
+Northbeam Telecom Systems, Plano, TX
+June 2016 – February 2019
+- Built core components of the network element orchestration platform using Java, Netty, and Apache Camel; supported provisioning of 12,000+ network nodes.
+- Introduced a chaos engineering practice (Gremlin + custom failure injection) that surfaced 19 latent failure modes in messaging pipelines before production release.
+- Owned the transition from monolithic J2EE services to containerized microservices on OpenStack; co-authored the internal 12-factor adoption guide.
+
+Software Engineer II
+Telecore Networks, Bengaluru, India
+July 2013 – May 2016
+- Developed Diameter-based policy and charging rules function (PCRF) modules for 3G and early 4G deployments.
+- Implemented thread-pool tuning and backpressure mechanisms that improved request throughput by 3.4x on HP OpenView hardware.
+- Contributed to two patents around session-binding optimization in high-concurrency charging gateways.
+
+Software Engineer
+Brightline OSS, Bengaluru, India
+June 2012 – June 2013
+- Built Java-based fault and performance management collectors integrated with vendor-specific NMS APIs.
+- Wrote ETL jobs to normalize multi-vendor alarm feeds into a single Common Information Model (ITU-T) schema.
+
+EDUCATION
+
+M.S. in Computer Science
+University of Texas at Dallas, Richardson, TX
+2014 – 2016
+Thesis: "Backpressure Strategies in High-Throughput Telecom Event Pipelines"
+
+B.E. in Computer Engineering
+Visvesvaraya Technological University, Bengaluru, India
+2008 – 2012
+Graduated with First Class; capstone on fault-tolerant message routing in clustered J2EE environments.

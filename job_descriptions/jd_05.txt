@@ -1,0 +1,19 @@
+
+
+TITLE
+Full Stack Developer
+
+COMPANY
+Innovate Labs
+
+REQUIRED_SKILLS
+Node.js, React, MongoDB
+
+EXPERIENCE_REQUIRED
+3+ years
+
+RESPONSIBILITIES
+Develop and maintain backend services using Node.js, build responsive front-end interfaces with React, and design efficient MongoDB databases. Collaborate with cross-functional teams in a fast-paced startup environment.
+
+QUALIFICATIONS
+Bachelor's degree in Computer Science or related field, proven experience with Node.js, React, and MongoDB, strong problem-solving skills, and ability to work independently.
