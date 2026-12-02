@@ -59,5 +59,4 @@ The JD is embedded and the 40 nearest chunks are fetched. Chunks are grouped per
 - `extract_requirements` has a safety net that restores skill lists the LLM empties during refinement. Keep it if you change that prompt.
 - The Cohere client and ChromaDB collection are created lazily by `_get_cohere()` / `_get_collection()` in each `rag_engine` module, and the OpenRouter client by `_get_client()` in `llm_file_assistant.py`, whose demo `run_query` now runs only under `__main__`. Do not reintroduce module-level clients or calls: importing must stay free of side effects.
 - Re-running ingestion (`store_resumes_in_chromadb`) uses `collection.add` with fixed IDs, so it will conflict or duplicate. Clear or `upsert` first.
-- The docs are out of date with the code: Readme says `fs_tools.py` (the actual file is `fs_tool.py`) and calls `chroma_db/` "not committed" without saying it is now git-ignored and must be built locally. `state_machine_diagram.md` leaves out the `final_recommendation` node.
 - LLM model is `openrouter/free` everywhere. The free tier rate-limits quickly because each turn makes about one call per candidate per node.
