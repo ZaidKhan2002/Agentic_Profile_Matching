@@ -1,12 +1,29 @@
+import argparse
 import os
 import re
 import cohere
 import chromadb
 from file_assistant.fs_tool import read_file, list_files
 
-co = cohere.Client(os.environ.get("COHERE_API_KEY"))
-chroma_client = chromadb.PersistentClient(path="chroma_db")
-collection = chroma_client.get_or_create_collection(name="resumes")
+_co = None
+_collection = None
+
+
+def _get_cohere():
+    """Create the Cohere client on first use, not at import time."""
+    global _co
+    if _co is None:
+        _co = cohere.Client(os.environ.get("COHERE_API_KEY"))
+    return _co
+
+
+def _get_collection():
+    """Open the ChromaDB collection on first use, not at import time."""
+    global _collection
+    if _collection is None:
+        chroma_client = chromadb.PersistentClient(path="chroma_db")
+        _collection = chroma_client.get_or_create_collection(name="resumes")
+    return _collection
 
 SECTION_HEADERS = ["NAME", "CONTACT", "SUMMARY", "SKILLS", "EXPERIENCE", "EDUCATION"]
 
@@ -97,7 +114,7 @@ def embed_texts(texts):
     """
     Takes a list of strings, returns a list of embedding vectors (one per string).
     """
-    response = co.embed(
+    response = _get_cohere().embed(
         texts=texts,
         model="embed-english-v3.0",
         input_type="search_document"
@@ -138,7 +155,8 @@ def store_resumes_in_chromadb(processed_resumes):
     print(f"Embedding {len(documents)} chunks...")
     embeddings = embed_texts(documents)
 
-    collection.add(
+    # upsert, not add: chunk IDs are fixed, so re-ingesting updates them in place
+    _get_collection().upsert(
         ids=ids,
         embeddings=embeddings,
         documents=documents,
@@ -150,13 +168,13 @@ def test_query(query_text, n_results=3):
     """
     Quick sanity check: embed a query and see what comes back.
     """
-    query_embedding = co.embed(
+    query_embedding = _get_cohere().embed(
         texts=[query_text],
         model="embed-english-v3.0",
         input_type="search_query"   # note: different input_type than storing documents
     ).embeddings[0]
 
-    results = collection.query(
+    results = _get_collection().query(
         query_embeddings=[query_embedding],
         n_results=n_results
     )
@@ -170,6 +188,12 @@ def test_query(query_text, n_results=3):
         print("Text snippet:", results["documents"][0][i][:150])
 
 if __name__ == "__main__":
-    # all_resumes = load_and_process_resumes("resumes")
-    # store_resumes_in_chromadb(all_resumes)
-    print("Total items in ChromaDB:", collection.count())
+    parser = argparse.ArgumentParser(description="Resume vector store utilities.")
+    parser.add_argument("--ingest", action="store_true",
+                        help="embed every resume in resumes/ and upsert it into chroma_db/")
+    args = parser.parse_args()
+
+    if args.ingest:
+        all_resumes = load_and_process_resumes("resumes")
+        store_resumes_in_chromadb(all_resumes)
+    print("Total items in ChromaDB:", _get_collection().count())

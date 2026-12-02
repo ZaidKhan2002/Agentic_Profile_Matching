@@ -6,7 +6,8 @@ stateDiagram-v2
     parse_jd --> extract_requirements
     extract_requirements --> search_resumes
     search_resumes --> generate_report
-    generate_report --> human_feedback
+    generate_report --> final_recommendation
+    final_recommendation --> human_feedback
 
     human_feedback --> extract_requirements: refine_requirements
     human_feedback --> search_resumes: research

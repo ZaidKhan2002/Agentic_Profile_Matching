@@ -8,7 +8,7 @@ A conversational, LangGraph-based recruiting agent that screens and ranks resume
 Agentic_Profile_Matching/
 ├── file_assistant/            # Milestone 1 tools (read/list/write/search files)
 │   ├── __init__.py
-│   ├── fs_tools.py
+│   ├── fs_tool.py
 │   └── llm_file_assistant.py
 ├── rag_engine/                 # Milestone 2 RAG pipeline, reused as the agent's search tool
 │   ├── __init__.py
@@ -16,24 +16,27 @@ Agentic_Profile_Matching/
 │   └── job_matcher.py
 ├── resumes/                    # Synthetic resume dataset (31 files)
 ├── job_descriptions/           # Synthetic job descriptions (6 files)
-├── chroma_db/                  # Persisted vector store (not committed)
+├── chroma_db/                  # Persisted vector store (generated locally, git-ignored)
 ├── matching_agent.py            # The LangGraph agent — state, nodes, edges, CLI loop
 ├── state_machine_diagram.md      # Mermaid diagram of the full graph
-└── test_scenarios.md              # 6 documented conversation flows + known edge cases
+├── test_scenarios.md              # 6 documented conversation flows + known edge cases
+├── tests/                         # Offline unit tests (mocked LLM)
+├── ISSUES.md                      # Known, not-yet-fixed bugs
+└── requirements.txt
 ```
 
 ## Setup
 
 ```bash
-pip3 install openai langgraph cohere chromadb
+pip3 install -r requirements.txt
 export OPENROUTER_API_KEY="your-key-here"
 export COHERE_API_KEY="your-key-here"
 ```
 
-If starting fresh, populate the vector store once (uncomment the storage lines in `rag_engine/resume_rag.py`'s `__main__` block first):
+On a fresh clone, build the vector store once (`chroma_db/` is git-ignored). It is safe to re-run after editing resumes:
 
 ```bash
-python3 -m rag_engine.resume_rag
+python3 -m rag_engine.resume_rag --ingest
 ```
 
 ## Usage
@@ -103,7 +106,7 @@ The agent implements a three-round funnel, demonstrated at the scale of this pro
 ## Conversational Features
 
 - **Natural language queries** — the agent classifies free-form input (e.g. *"compare the top 3"*, *"why did John rank higher than Jane?"*) into one of six intents and routes accordingly
-- **Iterative refinement** — the user can change requirements mid-conversation (e.g. *"actually I only need 3+ years, not 5+"*); the agent updates only the mentioned fields, re-runs search and reporting, and the shortlist changes accordingly
+- **Iterative refinement** — the user can change requirements mid-conversation (e.g. *"actually I only need 3+ years, not 5+"*); the agent updates only the mentioned fields, re-runs search and reporting. The refined requirements currently shape the reports and verdicts but not the search filter or scores (see `ISSUES.md`)
 - **Explainability** — every candidate carries a full report and reasoning trail in state, so comparisons and "why" questions are answered from existing context rather than guessed
 
 

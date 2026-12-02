@@ -4,10 +4,18 @@ import json
 
 from file_assistant.fs_tool import read_file, list_files, write_file, search_in_file
 
-client = OpenAI(
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.environ.get("OPENROUTER_API_KEY")
-)
+_client = None
+
+
+def _get_client():
+    """Create the OpenRouter client on first use, not at import time."""
+    global _client
+    if _client is None:
+        _client = OpenAI(
+            base_url="https://openrouter.ai/api/v1",
+            api_key=os.environ.get("OPENROUTER_API_KEY")
+        )
+    return _client
 
 tools = [
     {
@@ -102,7 +110,7 @@ available_functions = {
 def run_query(user_query):
     messages = [{"role": "user", "content": user_query}]
 
-    response = client.chat.completions.create(
+    response = _get_client().chat.completions.create(
         model="openrouter/free",
         messages=messages,
         tools=tools
@@ -126,7 +134,7 @@ def run_query(user_query):
                 "content": json.dumps(result, default=str)
             })
 
-        second_response = client.chat.completions.create(
+        second_response = _get_client().chat.completions.create(
             model="openrouter/free",
             messages=messages
         )
@@ -137,4 +145,6 @@ def run_query(user_query):
         print(message.content)
 
 
-run_query("List all files in the current directory")
+
+if __name__ == "__main__":
+    run_query("List all files in the current directory")

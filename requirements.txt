@@ -1,0 +1,5 @@
+# Direct dependencies only, pinned to the versions this was developed with (Python 3.10).
+chromadb==1.5.9
+cohere==7.1.1
+langgraph==1.2.11
+openai==3.1.0
