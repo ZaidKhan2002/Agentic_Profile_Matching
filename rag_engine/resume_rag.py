@@ -1,3 +1,4 @@
+import argparse
 import os
 import re
 import cohere
@@ -154,7 +155,8 @@ def store_resumes_in_chromadb(processed_resumes):
     print(f"Embedding {len(documents)} chunks...")
     embeddings = embed_texts(documents)
 
-    _get_collection().add(
+    # upsert, not add: chunk IDs are fixed, so re-ingesting updates them in place
+    _get_collection().upsert(
         ids=ids,
         embeddings=embeddings,
         documents=documents,
@@ -186,6 +188,12 @@ def test_query(query_text, n_results=3):
         print("Text snippet:", results["documents"][0][i][:150])
 
 if __name__ == "__main__":
-    # all_resumes = load_and_process_resumes("resumes")
-    # store_resumes_in_chromadb(all_resumes)
+    parser = argparse.ArgumentParser(description="Resume vector store utilities.")
+    parser.add_argument("--ingest", action="store_true",
+                        help="embed every resume in resumes/ and upsert it into chroma_db/")
+    args = parser.parse_args()
+
+    if args.ingest:
+        all_resumes = load_and_process_resumes("resumes")
+        store_resumes_in_chromadb(all_resumes)
     print("Total items in ChromaDB:", _get_collection().count())

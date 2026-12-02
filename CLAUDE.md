@@ -20,7 +20,8 @@ export OPENROUTER_API_KEY=...  COHERE_API_KEY=...
 
 python3 -m matching_agent          # run the agent (interactive; type 'done' to exit)
 python3 -m rag_engine.job_matcher  # run Milestone 2 matching alone on jd_01, print JSON
-python3 -m rag_engine.resume_rag   # print ChromaDB item count (ingest lines are commented out)
+python3 -m rag_engine.resume_rag --ingest  # build/refresh chroma_db/ from resumes/ (required on a fresh clone)
+python3 -m rag_engine.resume_rag           # print ChromaDB item count
 ```
 
 Offline unit tests (mocked LLM, no API keys needed): `python3 -m unittest discover -s tests -t .`. There is no linter or build. `test_scenarios.md` records manual conversation runs. Every run makes live, paid or rate-limited API calls (OpenRouter `openrouter/free`, Cohere `embed-english-v3.0`).
@@ -58,5 +59,4 @@ The JD is embedded and the 40 nearest chunks are fetched. Chunks are grouped per
 - `strip_json_fence()` must be applied before every `json.loads` on LLM output. The model also sometimes returns `"User Safety: safe"` instead of content; that is why the sanity check and retry exist.
 - `extract_requirements` has a safety net that restores skill lists the LLM empties during refinement. Keep it if you change that prompt.
 - The Cohere client and ChromaDB collection are created lazily by `_get_cohere()` / `_get_collection()` in each `rag_engine` module, and the OpenRouter client by `_get_client()` in `llm_file_assistant.py`, whose demo `run_query` now runs only under `__main__`. Do not reintroduce module-level clients or calls: importing must stay free of side effects.
-- Re-running ingestion (`store_resumes_in_chromadb`) uses `collection.add` with fixed IDs, so it will conflict or duplicate. Clear or `upsert` first.
 - LLM model is `openrouter/free` everywhere. The free tier rate-limits quickly because each turn makes about one call per candidate per node.

@@ -33,10 +33,10 @@ export OPENROUTER_API_KEY="your-key-here"
 export COHERE_API_KEY="your-key-here"
 ```
 
-If starting fresh, populate the vector store once (uncomment the storage lines in `rag_engine/resume_rag.py`'s `__main__` block first):
+On a fresh clone, build the vector store once (`chroma_db/` is git-ignored). It is safe to re-run after editing resumes:
 
 ```bash
-python3 -m rag_engine.resume_rag
+python3 -m rag_engine.resume_rag --ingest
 ```
 
 ## Usage
