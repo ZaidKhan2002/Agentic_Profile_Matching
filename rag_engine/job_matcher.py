@@ -3,6 +3,7 @@ import re
 import cohere
 import chromadb
 from file_assistant.fs_tool import read_file
+from rag_engine.models import Requirements
 
 _co = None
 _collection = None
@@ -84,6 +85,7 @@ def group_by_resume(results):
     sorted_resumes = sorted(grouped.values(), key=lambda r: r["best_distance"])
     return sorted_resumes
 
+
 def extract_must_have_skills(jd_text):
     other_headers = ["TITLE", "COMPANY", "EXPERIENCE_REQUIRED", "RESPONSIBILITIES", "QUALIFICATIONS"]
     lines = jd_text.split("\n")
@@ -109,6 +111,7 @@ def extract_must_have_skills(jd_text):
     skills = [s.strip() for s in skills_text.split(",") if s.strip()]
     return skills
 
+
 def extract_min_years_required(jd_text):
     """
     Looks for a pattern like '5+ years' anywhere in the JD text.
@@ -118,6 +121,7 @@ def extract_min_years_required(jd_text):
     if match:
         return int(match.group(1))
     return 0
+
 
 def keyword_score(resume_skills_text, must_have_skills):
     """
@@ -143,18 +147,34 @@ def distance_to_semantic_score(distance):
     return score
 
 
-def score_resume(resume, must_have_skills):
+# ---------------------------------------------------------------- changed below
+
+def score_parts(resume, must_have_skills, mode="hybrid"):
     """
-    Combines semantic score + keyword score into a final 0-100 match_score.
-    Weighted 60% semantic, 40% keyword — semantic captures overall relevance,
-    keyword ensures hard requirements aren't ignored.
+    Returns all score components for one resume.
+    - semantic mode, or no must-have skills: final score is the semantic score only
+    - hybrid mode: 60% semantic + 40% keyword (same as before)
     """
     semantic = distance_to_semantic_score(resume["best_distance"])
     keyword, matched_skills = keyword_score(resume["skills"], must_have_skills)
 
-    final_score = round((semantic * 0.6) + (keyword * 0.4))
+    if mode == "semantic" or not must_have_skills:
+        final_score = round(semantic)
+    else:
+        final_score = round((semantic * 0.6) + (keyword * 0.4))
 
-    return final_score, matched_skills
+    return {
+        "match_score": final_score,
+        "semantic_score": semantic,
+        "keyword_score": keyword if must_have_skills else None,
+        "matched_skills": matched_skills,
+    }
+
+
+def score_resume(resume, must_have_skills):
+    """Kept for compatibility: returns (final_score, matched_skills) in hybrid mode."""
+    parts = score_parts(resume, must_have_skills, mode="hybrid")
+    return parts["match_score"], parts["matched_skills"]
 
 
 def build_reasoning(resume, matched_skills, final_score):
@@ -169,25 +189,31 @@ def build_reasoning(resume, matched_skills, final_score):
         return f"Matched on {sections} sections with a score of {final_score}/100. No must-have skills explicitly matched."
 
 
-def match_resumes_to_job(jd_filepath, top_k=10):
+def match(query, requirements=None, mode="hybrid", top_k=10, n_pool=40):
     """
-    Full pipeline: load JD -> semantic search -> group by resume ->
-    score each -> sort -> return final JSON-ready dict.
+    Core matcher. The caller supplies the query text and the requirements,
+    so refined requirements can change both filtering and scoring.
+
+    mode: "semantic" | "hybrid" ("hybrid_rerank" is added in the eval step)
+    Returns a list of match dicts, best first.
     """
-    jd_result = read_file(jd_filepath)
-    jd_text = jd_result["content"]
+    if mode == "hybrid_rerank":
+        raise NotImplementedError("hybrid_rerank is added in the eval step")
+    if mode not in ("semantic", "hybrid"):
+        raise ValueError(f"Unknown mode: {mode}")
 
-    must_have_skills = extract_must_have_skills(jd_text)
+    requirements = requirements or Requirements()
 
-    raw_results = semantic_search(jd_text, n_pool=40)
+    raw_results = semantic_search(query, n_pool=n_pool)
     ranked_resumes = group_by_resume(raw_results)
-    min_years = extract_min_years_required(jd_text)
-    ranked_resumes = [r for r in ranked_resumes if r["years_experience"] >= min_years]
+    ranked_resumes = [
+        r for r in ranked_resumes if r["years_experience"] >= requirements.min_years
+    ]
 
     scored_matches = []
     for resume in ranked_resumes:
-        final_score, matched_skills = score_resume(resume, must_have_skills)
-        reasoning = build_reasoning(resume, matched_skills, final_score)
+        parts = score_parts(resume, requirements.must_have_skills, mode)
+        reasoning = build_reasoning(resume, parts["matched_skills"], parts["match_score"])
 
         # relevant_excerpts: pull actual text from the sections that matched
         excerpts = [resume["excerpts"][section][:200] for section in resume["matched_sections"]]
@@ -195,19 +221,46 @@ def match_resumes_to_job(jd_filepath, top_k=10):
         scored_matches.append({
             "candidate_name": resume["name"],
             "resume_path": resume["filepath"],
-            "match_score": final_score,
-            "matched_skills": matched_skills,
+            "match_score": parts["match_score"],
+            "matched_skills": parts["matched_skills"],
             "relevant_excerpts": excerpts,
-            "reasoning": reasoning
+            "reasoning": reasoning,
+            "semantic_score": parts["semantic_score"],
+            "keyword_score": parts["keyword_score"],
         })
 
-    # sort by final blended score, descending (best match first)
+    # sort by final score, descending (stable: ties keep semantic order)
     scored_matches.sort(key=lambda m: m["match_score"], reverse=True)
+
+    return scored_matches[:top_k]
+
+
+def match_resumes_to_job(jd_filepath, top_k=10):
+    """
+    Thin wrapper kept for the CLI and the agent: reads the JD file,
+    derives requirements by regex, and calls match().
+    """
+    jd_result = read_file(jd_filepath)
+    jd_text = jd_result["content"]
+
+    requirements = Requirements(
+        must_have_skills=extract_must_have_skills(jd_text),
+        min_years=extract_min_years_required(jd_text),
+    )
+
+    matches = match(jd_text, requirements, mode="hybrid", top_k=top_k)
+
+    # Keep the output identical to the old format for now; remove when
+    # the agent starts using the extra score fields.
+    for m in matches:
+        m.pop("semantic_score", None)
+        m.pop("keyword_score", None)
 
     return {
         "job_description": jd_text,
-        "top_matches": scored_matches[:top_k]
+        "top_matches": matches
     }
+
 
 if __name__ == "__main__":
     import json
