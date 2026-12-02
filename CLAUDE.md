@@ -53,12 +53,12 @@ The JD is embedded and the 40 nearest chunks are fetched. Chunks are grouped per
 
 ## Gotchas and known discrepancies
 
-- **Refined requirements do not reach the search.** `search_resumes` writes the raw JD text to `temp_jd.txt` (a tracked file, overwritten on every run) and calls `match_resumes_to_job`, which re-derives must-have skills and minimum years from the JD text with regex. Changes in `state["requirements"]` (for example "only need 3+ years") affect only the LLM prompts in `generate_report`, `final_recommendation` and `interview_questions`, not filtering or scoring. Fixing this means passing the requirements into the matcher.
+- **Refined requirements do not reach the search.** `search_resumes` writes the raw JD text to `temp_jd.txt` (git-ignored, overwritten on every run) and calls `match_resumes_to_job`, which re-derives must-have skills and minimum years from the JD text with regex. Changes in `state["requirements"]` (for example "only need 3+ years") affect only the LLM prompts in `generate_report`, `final_recommendation` and `interview_questions`, not filtering or scoring. Fixing this means passing the requirements into the matcher.
 - The `research` intent re-runs the same search on the same JD; no new input feeds it.
 - In `final_recommendation`, the retry `call_llm` sits outside its `if`, so every candidate gets two LLM calls. `generate_report` has the correct pattern.
 - `strip_json_fence()` must be applied before every `json.loads` on LLM output. The model also sometimes returns `"User Safety: safe"` instead of content; that is why the sanity check and retry exist.
 - `extract_requirements` has a safety net that restores skill lists the LLM empties during refinement. Keep it if you change that prompt.
 - Importing `rag_engine.*` creates the Cohere client and ChromaDB connection at import time. Importing `file_assistant.llm_file_assistant` runs `run_query(...)` at import time, which is a live API call.
 - Re-running ingestion (`store_resumes_in_chromadb`) uses `collection.add` with fixed IDs, so it will conflict or duplicate. Clear or `upsert` first.
-- The docs are out of date with the code: Readme says `fs_tools.py` (the actual file is `fs_tool.py`) and says `chroma_db/` is not committed (it is, along with `__pycache__/`). `state_machine_diagram.md` leaves out the `final_recommendation` node.
+- The docs are out of date with the code: Readme says `fs_tools.py` (the actual file is `fs_tool.py`) and calls `chroma_db/` "not committed" without saying it is now git-ignored and must be built locally. `state_machine_diagram.md` leaves out the `final_recommendation` node.
 - LLM model is `openrouter/free` everywhere. The free tier rate-limits quickly because each turn makes about one call per candidate per node.
