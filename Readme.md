@@ -25,7 +25,7 @@ Agentic_Profile_Matching/
 ## Setup
 
 ```bash
-pip3 install openai langgraph cohere chromadb
+pip3 install -r requirements.txt
 export OPENROUTER_API_KEY="your-key-here"
 export COHERE_API_KEY="your-key-here"
 ```
