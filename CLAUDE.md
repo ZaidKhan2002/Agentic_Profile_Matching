@@ -23,7 +23,7 @@ python3 -m rag_engine.job_matcher  # run Milestone 2 matching alone on jd_01, pr
 python3 -m rag_engine.resume_rag   # print ChromaDB item count (ingest lines are commented out)
 ```
 
-There are no automated tests, linter or build. `test_scenarios.md` records manual conversation runs. Every run makes live, paid or rate-limited API calls (OpenRouter `openrouter/free`, Cohere `embed-english-v3.0`).
+Offline unit tests (mocked LLM, no API keys needed): `python3 -m unittest discover -s tests -t .`. There is no linter or build. `test_scenarios.md` records manual conversation runs. Every run makes live, paid or rate-limited API calls (OpenRouter `openrouter/free`, Cohere `embed-english-v3.0`).
 
 ## Agent flow (`matching_agent.py`)
 
@@ -55,7 +55,6 @@ The JD is embedded and the 40 nearest chunks are fetched. Chunks are grouped per
 
 - **Refined requirements do not reach the search.** `search_resumes` writes the raw JD text to `temp_jd.txt` (git-ignored, overwritten on every run) and calls `match_resumes_to_job`, which re-derives must-have skills and minimum years from the JD text with regex. Changes in `state["requirements"]` (for example "only need 3+ years") affect only the LLM prompts in `generate_report`, `final_recommendation` and `interview_questions`, not filtering or scoring. Fixing this means passing the requirements into the matcher.
 - The `research` intent re-runs the same search on the same JD; no new input feeds it.
-- In `final_recommendation`, the retry `call_llm` sits outside its `if`, so every candidate gets two LLM calls. `generate_report` has the correct pattern.
 - `strip_json_fence()` must be applied before every `json.loads` on LLM output. The model also sometimes returns `"User Safety: safe"` instead of content; that is why the sanity check and retry exist.
 - `extract_requirements` has a safety net that restores skill lists the LLM empties during refinement. Keep it if you change that prompt.
 - The Cohere client and ChromaDB collection are created lazily by `_get_cohere()` / `_get_collection()` in each `rag_engine` module, and the OpenRouter client by `_get_client()` in `llm_file_assistant.py`, whose demo `run_query` now runs only under `__main__`. Do not reintroduce module-level clients or calls: importing must stay free of side effects.

@@ -331,7 +331,7 @@ def final_recommendation(state: AgentState) -> AgentState:
 
         if not response or len(response.strip()) < 15 or "safety" in response.lower()[:20]:
             print(f"[final_recommendation] Suspicious response for {candidate['candidate_name']}, retrying: {response!r}")
-        response = call_llm(prompt)
+            response = call_llm(prompt)
 
         try:
             verdict = json.loads(strip_json_fence(response))
