@@ -58,7 +58,7 @@ The JD is embedded and the 40 nearest chunks are fetched. Chunks are grouped per
 - In `final_recommendation`, the retry `call_llm` sits outside its `if`, so every candidate gets two LLM calls. `generate_report` has the correct pattern.
 - `strip_json_fence()` must be applied before every `json.loads` on LLM output. The model also sometimes returns `"User Safety: safe"` instead of content; that is why the sanity check and retry exist.
 - `extract_requirements` has a safety net that restores skill lists the LLM empties during refinement. Keep it if you change that prompt.
-- Importing `rag_engine.*` creates the Cohere client and ChromaDB connection at import time. Importing `file_assistant.llm_file_assistant` runs `run_query(...)` at import time, which is a live API call.
+- The Cohere client and ChromaDB collection are created lazily by `_get_cohere()` / `_get_collection()` in each `rag_engine` module, and the OpenRouter client by `_get_client()` in `llm_file_assistant.py`, whose demo `run_query` now runs only under `__main__`. Do not reintroduce module-level clients or calls: importing must stay free of side effects.
 - Re-running ingestion (`store_resumes_in_chromadb`) uses `collection.add` with fixed IDs, so it will conflict or duplicate. Clear or `upsert` first.
 - The docs are out of date with the code: Readme says `fs_tools.py` (the actual file is `fs_tool.py`) and calls `chroma_db/` "not committed" without saying it is now git-ignored and must be built locally. `state_machine_diagram.md` leaves out the `final_recommendation` node.
 - LLM model is `openrouter/free` everywhere. The free tier rate-limits quickly because each turn makes about one call per candidate per node.

@@ -4,13 +4,29 @@ import cohere
 import chromadb
 from file_assistant.fs_tool import read_file
 
-co = cohere.Client(os.environ.get("COHERE_API_KEY"))
-chroma_client = chromadb.PersistentClient(path="chroma_db")
-collection = chroma_client.get_or_create_collection(name="resumes")
+_co = None
+_collection = None
+
+
+def _get_cohere():
+    """Create the Cohere client on first use, not at import time."""
+    global _co
+    if _co is None:
+        _co = cohere.Client(os.environ.get("COHERE_API_KEY"))
+    return _co
+
+
+def _get_collection():
+    """Open the ChromaDB collection on first use, not at import time."""
+    global _collection
+    if _collection is None:
+        chroma_client = chromadb.PersistentClient(path="chroma_db")
+        _collection = chroma_client.get_or_create_collection(name="resumes")
+    return _collection
 
 
 def embed_query(text):
-    response = co.embed(
+    response = _get_cohere().embed(
         texts=[text],
         model="embed-english-v3.0",
         input_type="search_query"
@@ -24,7 +40,7 @@ def semantic_search(job_description_text, n_pool=40):
     """
     query_embedding = embed_query(job_description_text)
 
-    results = collection.query(
+    results = _get_collection().query(
         query_embeddings=[query_embedding],
         n_results=n_pool
     )
