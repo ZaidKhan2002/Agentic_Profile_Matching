@@ -1,3 +1,4 @@
+import sys
 import pytest
 from rag_engine import job_matcher
 from rag_engine.models import Requirements
@@ -68,3 +69,77 @@ def test_result_keys_are_kept():
     keys = {"candidate_name", "resume_path", "match_score", "matched_skills",
             "relevant_excerpts", "reasoning", "semantic_score", "keyword_score"}
     assert keys <= set(out[0].keys())
+
+# ---------------------------------------------------------------- hybrid_rerank
+
+class FakeCrossEncoder:
+    """Scores each (query, document) pair from a name -> score table and
+    records the pairs it was given."""
+    def __init__(self, scores):
+        self.scores = scores
+        self.pairs = []
+
+    def predict(self, pairs):
+        self.pairs.extend(pairs)
+        return [next(v for n, v in self.scores.items() if doc.startswith(n))
+                for _, doc in pairs]
+
+
+def install_fake_encoder(monkeypatch, scores):
+    encoder = FakeCrossEncoder(scores)
+    monkeypatch.setattr(job_matcher, "_get_cross_encoder", lambda: encoder)
+    return encoder
+
+
+def test_rerank_reorders_by_cross_encoder_scores(monkeypatch):
+    # Hybrid order is Alice, Bob, Carol, Dave; the fake scores reverse it.
+    install_fake_encoder(monkeypatch, {"Alice": 0.1, "Bob": 0.2, "Carol": 0.3, "Dave": 0.9})
+    req = Requirements(must_have_skills=["Python"])
+    hybrid = job_matcher.match("q", req, mode="hybrid")
+    reranked = job_matcher.match("q", req, mode="hybrid_rerank")
+
+    assert [m["candidate_name"] for m in reranked] == ["Dave", "Carol", "Bob", "Alice"]
+    assert [m["rerank_score"] for m in reranked] == [0.9, 0.3, 0.2, 0.1]
+    # match_score is still the hybrid score
+    hybrid_scores = {m["candidate_name"]: m["match_score"] for m in hybrid}
+    assert {m["candidate_name"]: m["match_score"] for m in reranked} == hybrid_scores
+
+
+def test_rerank_uses_query_and_full_excerpt_text(monkeypatch):
+    long_text = "Alice: " + "Python " * 100  # well over the 200-char display cut
+
+    class LongCollection(FakeCollection):
+        def query(self, query_embeddings, n_results):
+            res = super().query(query_embeddings, n_results)
+            res["documents"][0][0] = long_text
+            return res
+
+    monkeypatch.setattr(job_matcher, "_get_collection", lambda: LongCollection())
+    encoder = install_fake_encoder(monkeypatch, {"Alice": 1, "Bob": 0, "Carol": 0, "Dave": 0})
+    out = job_matcher.match("the query", Requirements(), mode="hybrid_rerank")
+
+    assert ("the query", long_text) in encoder.pairs
+    assert all(q == "the query" for q, _ in encoder.pairs)
+    alice = next(m for m in out if m["candidate_name"] == "Alice")
+    assert alice["relevant_excerpts"] == [long_text[:200]]
+
+
+def test_rerank_only_scores_the_top_15(monkeypatch):
+    many = [(f"P{i:02d}", "Python", 5, 0.01 * i) for i in range(20)]
+    monkeypatch.setattr(sys.modules[__name__], "FAKE", many)
+    encoder = install_fake_encoder(monkeypatch, {n: 0 for n, *_ in many})
+    out = job_matcher.match("q", Requirements(), mode="hybrid_rerank", top_k=20)
+
+    assert len(encoder.pairs) == 15
+    assert names(out) == {f"P{i:02d}" for i in range(15)}
+
+
+@pytest.mark.parametrize("mode", ["semantic", "hybrid"])
+def test_other_modes_do_not_rerank(monkeypatch, mode):
+    def boom():
+        raise AssertionError("cross-encoder loaded outside hybrid_rerank")
+    monkeypatch.setattr(job_matcher, "_get_cross_encoder", boom)
+    out = job_matcher.match("q", Requirements(must_have_skills=["Python"]), mode=mode)
+
+    assert [m["candidate_name"] for m in out] == ["Alice", "Bob", "Carol", "Dave"]
+    assert all("rerank_score" not in m for m in out)

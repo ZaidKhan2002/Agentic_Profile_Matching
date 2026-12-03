@@ -7,6 +7,10 @@ from rag_engine.models import Requirements
 
 _co = None
 _collection = None
+_cross_encoder = None
+
+RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+RERANK_POOL = 15  # hybrid candidates passed to the cross-encoder
 
 
 def _get_cohere():
@@ -24,6 +28,16 @@ def _get_collection():
         chroma_client = chromadb.PersistentClient(path="chroma_db")
         _collection = chroma_client.get_or_create_collection(name="resumes")
     return _collection
+
+
+def _get_cross_encoder():
+    """Load the cross-encoder on first use, not at import time (the import
+    and model download are slow, and only hybrid_rerank needs them)."""
+    global _cross_encoder
+    if _cross_encoder is None:
+        from sentence_transformers import CrossEncoder
+        _cross_encoder = CrossEncoder(RERANK_MODEL)
+    return _cross_encoder
 
 
 def embed_query(text):
@@ -194,13 +208,17 @@ def match(query, requirements=None, mode="hybrid", top_k=10, n_pool=40):
     Core matcher. The caller supplies the query text and the requirements,
     so refined requirements can change both filtering and scoring.
 
-    mode: "semantic" | "hybrid" ("hybrid_rerank" is added in the eval step)
+    mode: "semantic" | "hybrid" | "hybrid_rerank"
+      hybrid_rerank: the top RERANK_POOL hybrid results are re-scored by a
+      cross-encoder on (query, the resume's matched excerpts in full) and
+      sorted by rerank_score; match_score stays the hybrid score. At most
+      RERANK_POOL results are returned, whatever top_k is.
     Returns a list of match dicts, best first.
     """
-    if mode == "hybrid_rerank":
-        raise NotImplementedError("hybrid_rerank is added in the eval step")
-    if mode not in ("semantic", "hybrid"):
+    if mode not in ("semantic", "hybrid", "hybrid_rerank"):
         raise ValueError(f"Unknown mode: {mode}")
+    rerank = mode == "hybrid_rerank"
+    score_mode = "hybrid" if rerank else mode
 
     requirements = requirements or Requirements()
 
@@ -210,29 +228,38 @@ def match(query, requirements=None, mode="hybrid", top_k=10, n_pool=40):
         r for r in ranked_resumes if r["years_experience"] >= requirements.min_years
     ]
 
-    scored_matches = []
+    scored = []  # (match dict, full matched text for the reranker)
     for resume in ranked_resumes:
-        parts = score_parts(resume, requirements.must_have_skills, mode)
+        parts = score_parts(resume, requirements.must_have_skills, score_mode)
         reasoning = build_reasoning(resume, parts["matched_skills"], parts["match_score"])
 
-        # relevant_excerpts: pull actual text from the sections that matched
-        excerpts = [resume["excerpts"][section][:200] for section in resume["matched_sections"]]
+        full_excerpts = [resume["excerpts"][section] for section in resume["matched_sections"]]
 
-        scored_matches.append({
+        scored.append(({
             "candidate_name": resume["name"],
             "resume_path": resume["filepath"],
             "match_score": parts["match_score"],
             "matched_skills": parts["matched_skills"],
-            "relevant_excerpts": excerpts,
+            # relevant_excerpts: short display versions of the matched sections
+            "relevant_excerpts": [text[:200] for text in full_excerpts],
             "reasoning": reasoning,
             "semantic_score": parts["semantic_score"],
             "keyword_score": parts["keyword_score"],
-        })
+        }, "\n\n".join(full_excerpts)))
 
     # sort by final score, descending (stable: ties keep semantic order)
-    scored_matches.sort(key=lambda m: m["match_score"], reverse=True)
+    scored.sort(key=lambda pair: pair[0]["match_score"], reverse=True)
 
-    return scored_matches[:top_k]
+    if rerank:
+        pool = scored[:RERANK_POOL]
+        if pool:
+            pairs = [(query, document) for _, document in pool]
+            scores = _get_cross_encoder().predict(pairs)
+            for (m, _), score in zip(pool, scores):
+                m["rerank_score"] = float(score)
+        scored = sorted(pool, key=lambda pair: pair[0]["rerank_score"], reverse=True)
+
+    return [m for m, _ in scored[:top_k]]
 
 
 def match_resumes_to_job(jd_filepath, top_k=10):
