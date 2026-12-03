@@ -1,0 +1,25 @@
+[
+ {"id":"q01","jd_file":"job_descriptions/jd_01.txt","must_have":["Python","SQL","AWS"]},
+ {"id":"q02","jd_file":"job_descriptions/jd_02.txt","must_have":["Python","Machine Learning","SQL","data visualization","statistical analysis","HIPAA"]},
+ {"id":"q03","jd_file":"job_descriptions/jd_03.txt","must_have":["React","JavaScript","TypeScript","HTML5","CSS3","Git"]},
+ {"id":"q04","jd_file":"job_descriptions/jd_04.txt","must_have":["AWS","Kubernetes","Docker"]},
+ {"id":"q05","jd_file":"job_descriptions/jd_05.txt","must_have":["Node.js","React","MongoDB"]},
+
+ {"id":"q06","text":"Backend developer with Python, SQL and AWS, 5+ years in financial systems","must_have":["Python","SQL","AWS"]},
+ {"id":"q07","text":"Data scientist building machine learning models on healthcare patient data","must_have":["Python","Machine Learning","SQL"]},
+ {"id":"q08","text":"Frontend engineer for an e-commerce site using React and TypeScript","must_have":["React","TypeScript"]},
+ {"id":"q09","text":"DevOps engineer running Kubernetes and Docker on AWS","must_have":["AWS","Kubernetes","Docker"]},
+ {"id":"q10","text":"Full stack developer using Node.js, React and MongoDB","must_have":["Node.js","React","MongoDB"]},
+
+ {"id":"q11","text":"k8s and container orchestration, CI/CD pipelines, infrastructure as code with Terraform","must_have":["Kubernetes","Docker","Terraform"]},
+ {"id":"q12","text":"builds and tunes relational databases for payment and transaction processing","must_have":["SQL"]},
+ {"id":"q13","text":"applied ML on clinical and electronic health record data, aware of HIPAA","must_have":["Machine Learning","HIPAA"]},
+ {"id":"q14","text":"single-page app developer, reusable component libraries, web performance tuning","must_have":["React","JavaScript"]},
+ {"id":"q15","text":"JavaScript developer who owns both the API and the UI, with a NoSQL store","must_have":["Node.js","React","MongoDB"]},
+
+ {"id":"q16","text":"someone who can build backend services and also deploy them to the cloud","must_have":["Python","AWS"]},
+ {"id":"q17","text":"comfortable with Python data analysis and SQL, not necessarily machine learning","must_have":["Python","SQL"]},
+ {"id":"q18","text":"engineer with security and compliance awareness in regulated industries such as banking or healthcare","must_have":[]},
+ {"id":"q19","text":"early-career developer with modern JavaScript skills","must_have":["JavaScript"]},
+ {"id":"q20","text":"infrastructure automation and monitoring with Prometheus, Grafana and ELK","must_have":["Prometheus","Grafana"]}
+]

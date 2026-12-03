@@ -4,7 +4,8 @@ from typing import TypedDict, List, Dict
 from openai import OpenAI
 from langgraph.graph import StateGraph, START, END
 
-from rag_engine.job_matcher import match_resumes_to_job
+from rag_engine.job_matcher import match
+from rag_engine.models import Requirements
 from file_assistant.fs_tool import read_file
 
 client = OpenAI(
@@ -124,21 +125,17 @@ Return ONLY the JSON, no other text."""
 
 def search_resumes(state: AgentState) -> AgentState:
     """
-    Runs the RAG search using the JD text already stored in state.
-    Reuses match_resumes_to_job from Milestone 2 — writes the JD to a temp
-    file since that function expects a filepath, not raw text.
+    Runs the RAG search using the JD text and the CURRENT requirements in state,
+    so refined requirements change filtering and scoring.
     """
     jd_text = state["job_description"]
+    requirements = Requirements.from_agent_dict(state.get("requirements"))
 
-    # match_resumes_to_job expects a filepath; write JD to a temp file
-    temp_jd_path = "temp_jd.txt"
-    with open(temp_jd_path, "w") as f:
-        f.write(jd_text)
+    matches = match(jd_text, requirements, mode="hybrid", top_k=10)
 
-    result = match_resumes_to_job(temp_jd_path, top_k=10)
-
-    print(f"[search_resumes] Found {len(result['top_matches'])} candidates")
-    return {"candidate_shortlist": result["top_matches"]}
+    print(f"[search_resumes] Found {len(matches)} candidates "
+          f"(must-have={requirements.must_have_skills}, min_years={requirements.min_years})")
+    return {"candidate_shortlist": matches}
 
 def generate_report(state: AgentState) -> AgentState:
     requirements = state["requirements"]
