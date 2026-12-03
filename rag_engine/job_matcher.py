@@ -9,6 +9,7 @@ _co = None
 _collection = None
 _cross_encoder = None
 
+EMBED_MODEL = "embed-english-v3.0"
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 RERANK_POOL = 15  # hybrid candidates passed to the cross-encoder
 
@@ -43,7 +44,7 @@ def _get_cross_encoder():
 def embed_query(text):
     response = _get_cohere().embed(
         texts=[text],
-        model="embed-english-v3.0",
+        model=EMBED_MODEL,
         input_type="search_query"
     )
     return response.embeddings[0]

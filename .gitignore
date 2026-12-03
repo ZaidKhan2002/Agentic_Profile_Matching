@@ -6,3 +6,6 @@ __pycache__/
 
 # Overwritten by search_resumes on every run
 temp_jd.txt
+
+# Eval embedding cache (Cohere query embeddings)
+eval/.cache/

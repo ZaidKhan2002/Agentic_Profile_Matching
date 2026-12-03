@@ -22,7 +22,11 @@ python3 -m matching_agent          # run the agent (interactive; type 'done' to 
 python3 -m rag_engine.job_matcher  # run Milestone 2 matching alone on jd_01, print JSON
 python3 -m rag_engine.resume_rag --ingest  # build/refresh chroma_db/ from resumes/ (required on a fresh clone)
 python3 -m rag_engine.resume_rag           # print ChromaDB item count
+python3 -m eval.make_pool   # blind judging pool (top 10 of each mode, unioned) -> eval/pool.json
+python3 -m eval.run_eval    # score modes against eval/labels.json -> eval/results.md
 ```
+
+Eval: query embeddings are cached in `eval/.cache/` (git-ignored). `eval/labels.json` and the numbers in `eval/results.md` are never written by hand; `run_eval.py`'s docstring gives the labels format.
 
 Offline unit tests (mocked LLM, no API keys needed): `python3 -m unittest discover -s tests -t .`. There is no linter or build. `test_scenarios.md` records manual conversation runs. Every run makes live, paid or rate-limited API calls (OpenRouter `openrouter/free`, Cohere `embed-english-v3.0`).
 
