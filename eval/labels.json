@@ -1,0 +1,1553 @@
+{
+ "provenance": "drafted by Claude from RUBRIC.md, reviewed by Zaid on 2026-12-04",
+ "labels": [
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 1,
+   "reason": "Full-stack developer who refactored Node.js APIs and lists PostgreSQL and AWS, but has no Python and no financial-domain work."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_27.txt",
+   "grade": 0,
+   "reason": "Security engineer doing penetration testing at a bank with Python scripting, not building backend services or SQL databases."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 2,
+   "reason": "Python/Django backend developer building fintech payment-processing APIs with database query optimization and AWS (EC2, RDS) deployment, though 3 years is below the stated 5+."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_26.txt",
+   "grade": 1,
+   "reason": "Senior backend developer who architected a payment processing system on PostgreSQL and AWS RDS, but in Ruby on Rails rather than Python."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 1,
+   "reason": "Fintech backend engineer with PostgreSQL query optimization and AWS, but works in Go not Python and has only 2 years."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_29.txt",
+   "grade": 0,
+   "reason": "Retail data analyst using Python, SQL and Tableau for reporting, not backend service development."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 1,
+   "reason": "Data engineer with Python, SQL and AWS (Lambda, EMR) building e-commerce pipelines, an adjacent role without backend API or financial-systems work."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_03.txt",
+   "grade": 0,
+   "reason": "Healthcare data scientist building patient-readmission ML models, not a backend developer."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_28.txt",
+   "grade": 0,
+   "reason": "Angular/TypeScript frontend developer with no Python, SQL or backend work."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_12.txt",
+   "grade": 0,
+   "reason": "Vue.js frontend developer at a media company with no Python, SQL or AWS backend work."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 1,
+   "reason": "Full-stack Django/React developer with PostgreSQL, AWS and security controls for government clients, adjacent to the role but not finance-focused backend work."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 1,
+   "reason": "Python/Flask backend developer with PostgreSQL optimization and AWS ECS deployment, but only 1 year against a 5+ year requirement and in healthcare rather than finance."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_04.txt",
+   "grade": 0,
+   "reason": "MERN full-stack developer using Node.js and MongoDB, with no Python, SQL or AWS."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 1,
+   "reason": "Principal engineer building Java/Kafka distributed systems in telecom, with Python, SQL and AWS only listed as secondary skills."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_19.txt",
+   "grade": 1,
+   "reason": "SRE managing AWS EKS infrastructure with Python, adjacent to the AWS deployment duties but not a backend or SQL developer."
+  },
+  {
+   "query_id": "q01",
+   "resume_path": "resumes/resume_23.txt",
+   "grade": 0,
+   "reason": "Insurance data scientist building scikit-learn pricing models, not backend service development."
+  },
+  {
+   "query_id": "q02",
+   "resume_path": "resumes/resume_25.txt",
+   "grade": 0,
+   "reason": "Recent graduate focused on DevOps (Docker, CI/CD, Linux) with no data science or healthcare work."
+  },
+  {
+   "query_id": "q02",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 0,
+   "reason": "Fintech Python/Django backend developer with no machine learning, statistics or healthcare data."
+  },
+  {
+   "query_id": "q02",
+   "resume_path": "resumes/resume_27.txt",
+   "grade": 0,
+   "reason": "Banking security engineer doing penetration testing, unrelated to healthcare data science."
+  },
+  {
+   "query_id": "q02",
+   "resume_path": "resumes/resume_29.txt",
+   "grade": 1,
+   "reason": "Retail data analyst with Python, SQL, statistical analysis and Tableau visualization, but no machine learning modelling or healthcare data."
+  },
+  {
+   "query_id": "q02",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 0,
+   "reason": "Government full-stack Django/React developer with no data science or ML work."
+  },
+  {
+   "query_id": "q02",
+   "resume_path": "resumes/resume_07.txt",
+   "grade": 0,
+   "reason": "Retail QA engineer writing Selenium test scripts, not a data scientist."
+  },
+  {
+   "query_id": "q02",
+   "resume_path": "resumes/resume_23.txt",
+   "grade": 1,
+   "reason": "Data scientist building scikit-learn predictive models with Python and SQL, but in insurance with no healthcare or HIPAA experience."
+  },
+  {
+   "query_id": "q02",
+   "resume_path": "resumes/resume_16.txt",
+   "grade": 0,
+   "reason": "Recent CS graduate focused on Java and C++ with no data science or healthcare work."
+  },
+  {
+   "query_id": "q02",
+   "resume_path": "resumes/resume_03.txt",
+   "grade": 2,
+   "reason": "Senior healthcare data scientist with 8 years building patient-readmission ML models and pipelines in Python and SQL."
+  },
+  {
+   "query_id": "q02",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 1,
+   "reason": "Healthtech backend developer working with EHR/FHIR data, SQL and HIPAA compliance, but builds APIs rather than ML models."
+  },
+  {
+   "query_id": "q02",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 1,
+   "reason": "E-commerce data engineer with Python and SQL pipelines, an adjacent data role lacking ML modelling and healthcare data."
+  },
+  {
+   "query_id": "q02",
+   "resume_path": "resumes/resume_10.txt",
+   "grade": 1,
+   "reason": "Data science graduate with academic Python, SQL, statistics and Power BI projects, but no ML models, healthcare data or professional experience."
+  },
+  {
+   "query_id": "q03",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 1,
+   "reason": "Full-stack developer who built a React citizen portal with JavaScript, HTML5 and CSS3, but lists no TypeScript and is not frontend- or e-commerce-focused."
+  },
+  {
+   "query_id": "q03",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 2,
+   "reason": "Built a Next.js/TypeScript LMS front-end for 10k+ users with a focus on performance, covering React, TypeScript, HTML5/CSS3 and Git."
+  },
+  {
+   "query_id": "q03",
+   "resume_path": "resumes/resume_26.txt",
+   "grade": 0,
+   "reason": "Ruby on Rails backend developer with no frontend React work."
+  },
+  {
+   "query_id": "q03",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 0,
+   "reason": "Python/Django backend developer with no frontend skills."
+  },
+  {
+   "query_id": "q03",
+   "resume_path": "resumes/resume_12.txt",
+   "grade": 1,
+   "reason": "Frontend developer with TypeScript, component libraries and page-load optimization, but works in Vue.js rather than React."
+  },
+  {
+   "query_id": "q03",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 0,
+   "reason": "Python/Flask healthtech backend developer with no frontend work."
+  },
+  {
+   "query_id": "q03",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 0,
+   "reason": "Go backend engineer with no frontend skills."
+  },
+  {
+   "query_id": "q03",
+   "resume_path": "resumes/resume_04.txt",
+   "grade": 2,
+   "reason": "Five years building React/TypeScript e-commerce platforms with responsive UIs, page-load improvements and payment integration."
+  },
+  {
+   "query_id": "q03",
+   "resume_path": "resumes/resume_16.txt",
+   "grade": 0,
+   "reason": "Recent graduate focused on Java and C++, with React only listed and no frontend work shown."
+  },
+  {
+   "query_id": "q03",
+   "resume_path": "resumes/resume_28.txt",
+   "grade": 1,
+   "reason": "Senior frontend developer with TypeScript, HTML5/CSS3 and performance work, but specialized in Angular rather than React."
+  },
+  {
+   "query_id": "q03",
+   "resume_path": "resumes/resume_02.txt",
+   "grade": 1,
+   "reason": "React and JavaScript front-end graduate with only university and freelance projects, no TypeScript and below the 2+ years required."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 0,
+   "reason": "Backend developer who deployed Docker services to AWS ECS but does not do DevOps or Kubernetes work."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_13.txt",
+   "grade": 1,
+   "reason": "Solutions architect with deep AWS, Terraform, CI/CD and EKS container orchestration, an adjacent advisory role rather than hands-on DevOps."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_16.txt",
+   "grade": 0,
+   "reason": "Recent Java/C++ graduate with no cloud or container experience."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 0,
+   "reason": "Data engineer building Airflow/Spark pipelines; Docker and Terraform are only listed tools."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 1,
+   "reason": "Principal engineer whose skills list Kubernetes, Docker, Terraform, AWS and Prometheus, but whose experience is Java platform architecture rather than DevOps."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 0,
+   "reason": "Full-stack web developer with Docker, Kubernetes and AWS only listed, not used in the described work."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_24.txt",
+   "grade": 1,
+   "reason": "Cloud engineer running 40+ Kubernetes clusters with Terraform and Prometheus, but on GCP rather than the required AWS."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 0,
+   "reason": "Python backend developer who containerized services for Elastic Beanstalk, without Kubernetes or infrastructure ownership."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_25.txt",
+   "grade": 1,
+   "reason": "Graduate with DevOps lab projects (Docker, GitHub Actions to AWS EC2, Prometheus) but only basic Kubernetes and no professional experience against 4+ years."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 1,
+   "reason": "Java technical lead running Docker/Kubernetes microservices on AWS EKS with Jenkins and ArgoCD, adjacent to DevOps but primarily a developer lead."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_19.txt",
+   "grade": 2,
+   "reason": "SRE with 8 years who migrated microservices to AWS EKS using Terraform and Helm and set up Prometheus/Grafana SLOs."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_27.txt",
+   "grade": 0,
+   "reason": "Security engineer doing penetration testing, with AWS only in a security-tooling context and no containers."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_26.txt",
+   "grade": 0,
+   "reason": "Ruby on Rails backend developer with no Kubernetes or infrastructure role."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_28.txt",
+   "grade": 0,
+   "reason": "Angular frontend developer with no cloud infrastructure work."
+  },
+  {
+   "query_id": "q04",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 0,
+   "reason": "Go backend engineer who integrated Docker into CI/CD, but not a DevOps engineer and only 2 years."
+  },
+  {
+   "query_id": "q05",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 0,
+   "reason": "Java/Spring Boot technical lead with MongoDB listed but no Node.js or React."
+  },
+  {
+   "query_id": "q05",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 0,
+   "reason": "Data engineer building Spark/Airflow pipelines, not a full-stack web developer."
+  },
+  {
+   "query_id": "q05",
+   "resume_path": "resumes/resume_02.txt",
+   "grade": 1,
+   "reason": "React front-end graduate with project and freelance work, missing Node.js and MongoDB backend experience."
+  },
+  {
+   "query_id": "q05",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 2,
+   "reason": "Full-stack developer who built a Next.js/React front-end and refactored Node.js APIs, with MongoDB listed and about 2 years against 3+."
+  },
+  {
+   "query_id": "q05",
+   "resume_path": "resumes/resume_28.txt",
+   "grade": 0,
+   "reason": "Angular frontend developer with no React, Node.js or MongoDB."
+  },
+  {
+   "query_id": "q05",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 0,
+   "reason": "Go/PostgreSQL backend engineer with none of the MERN stack."
+  },
+  {
+   "query_id": "q05",
+   "resume_path": "resumes/resume_16.txt",
+   "grade": 0,
+   "reason": "Recent Java/C++ graduate with React and Node.js only listed and no MongoDB."
+  },
+  {
+   "query_id": "q05",
+   "resume_path": "resumes/resume_04.txt",
+   "grade": 2,
+   "reason": "Five years building MERN e-commerce platforms with Node.js REST APIs, React UIs and optimized MongoDB schemas."
+  },
+  {
+   "query_id": "q05",
+   "resume_path": "resumes/resume_12.txt",
+   "grade": 0,
+   "reason": "Vue.js frontend developer with no React, Node.js or MongoDB."
+  },
+  {
+   "query_id": "q05",
+   "resume_path": "resumes/resume_26.txt",
+   "grade": 0,
+   "reason": "Ruby on Rails backend developer with none of the required stack."
+  },
+  {
+   "query_id": "q05",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 0,
+   "reason": "Python/Django backend developer with no Node.js, React or MongoDB."
+  },
+  {
+   "query_id": "q05",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 1,
+   "reason": "Full-stack developer using React on the front end, but with a Django/PostgreSQL backend instead of Node.js and MongoDB."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 1,
+   "reason": "Full-stack developer who refactored Node.js APIs and lists PostgreSQL and AWS, but has no Python and no financial-systems work."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_12.txt",
+   "grade": 0,
+   "reason": "Vue.js frontend developer at a media company with no Python, SQL or backend work."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_28.txt",
+   "grade": 0,
+   "reason": "Angular/TypeScript frontend developer with no backend, Python or SQL work."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_04.txt",
+   "grade": 0,
+   "reason": "MERN full-stack developer using Node.js and MongoDB, with no Python, SQL or AWS."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 1,
+   "reason": "Python/Flask backend developer with PostgreSQL tuning and AWS ECS deployment, but only 1 year against 5+ and in healthcare rather than finance."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_26.txt",
+   "grade": 1,
+   "reason": "Senior backend developer with 7 years who architected a payment processing system on PostgreSQL and AWS, but in Ruby on Rails rather than Python."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 2,
+   "reason": "Python/Django backend developer building fintech payment-processing APIs with query optimization and AWS (EC2, RDS) deployment, though 3 years is below the stated 5+."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_29.txt",
+   "grade": 0,
+   "reason": "Retail data analyst using Python, SQL and Tableau for reporting, not backend development."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 1,
+   "reason": "Fintech backend engineer with PostgreSQL query optimization and AWS, but works in Go rather than Python and has only 2 years."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_03.txt",
+   "grade": 0,
+   "reason": "Healthcare data scientist building readmission ML models, not a backend developer."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 1,
+   "reason": "Data engineer with Python, SQL and AWS (Lambda, EMR) building e-commerce pipelines, an adjacent role without backend services or financial systems."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 1,
+   "reason": "Java/Spring Boot technical lead with 9 years on AWS microservices and PCI-DSS compliance, but no Python and in e-commerce rather than finance."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 1,
+   "reason": "Full-stack Django developer with PostgreSQL and AWS for government clients, adjacent to the role but with 3 years and no financial work."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_27.txt",
+   "grade": 0,
+   "reason": "Banking security engineer doing penetration testing with Python scripts, not building backend services."
+  },
+  {
+   "query_id": "q06",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 1,
+   "reason": "Principal engineer building Java/Kafka telecom billing systems, with Python, SQL and AWS only listed as secondary skills."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 0,
+   "reason": "Government full-stack Django/React developer with no machine learning or healthcare data."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_23.txt",
+   "grade": 1,
+   "reason": "Data scientist building scikit-learn claim-severity models, but on insurance rather than healthcare patient data."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 0,
+   "reason": "E-commerce data engineer building Airflow/Spark pipelines, with no ML modelling or healthcare data."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 1,
+   "reason": "Healthtech backend developer working with patient data and EHR/FHIR endpoints, but builds APIs rather than ML models."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_03.txt",
+   "grade": 2,
+   "reason": "Senior healthcare data scientist who built patient-readmission predictive models and ML pipelines in Python and SQL."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 0,
+   "reason": "Go backend engineer at a fintech startup, unrelated to data science."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_29.txt",
+   "grade": 1,
+   "reason": "Data analyst doing statistical analysis and forecasting in Python, an adjacent role with no ML models or healthcare data."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 0,
+   "reason": "Java e-commerce technical lead with no data science work."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_10.txt",
+   "grade": 0,
+   "reason": "Data science graduate with academic SQL and Power BI dashboards but no ML modelling and no healthcare data."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_25.txt",
+   "grade": 0,
+   "reason": "DevOps-focused graduate with Docker and CI/CD labs, unrelated to data science."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 0,
+   "reason": "Telecom principal engineer building distributed systems, not a data scientist."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 0,
+   "reason": "Fintech Python backend developer with no ML or healthcare work."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_16.txt",
+   "grade": 0,
+   "reason": "Recent Java/C++ graduate with no data science or healthcare work."
+  },
+  {
+   "query_id": "q07",
+   "resume_path": "resumes/resume_07.txt",
+   "grade": 0,
+   "reason": "Retail QA engineer writing Selenium tests, not a data scientist."
+  },
+  {
+   "query_id": "q08",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 2,
+   "reason": "Built a Next.js/TypeScript front-end for 10k+ users with React and a performance focus, though in edtech rather than e-commerce."
+  },
+  {
+   "query_id": "q08",
+   "resume_path": "resumes/resume_28.txt",
+   "grade": 1,
+   "reason": "Senior TypeScript frontend developer building component libraries, but specialized in Angular rather than React."
+  },
+  {
+   "query_id": "q08",
+   "resume_path": "resumes/resume_02.txt",
+   "grade": 1,
+   "reason": "Front-end graduate who built React/Redux portals and a React component library, but has no TypeScript."
+  },
+  {
+   "query_id": "q08",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 1,
+   "reason": "Full-stack developer who built a React citizen portal, but lists no TypeScript and has a Django backend focus."
+  },
+  {
+   "query_id": "q08",
+   "resume_path": "resumes/resume_04.txt",
+   "grade": 2,
+   "reason": "Five years building React/TypeScript e-commerce platforms with responsive UIs and Stripe/PayPal integration."
+  },
+  {
+   "query_id": "q08",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 0,
+   "reason": "Go backend engineer with no frontend work."
+  },
+  {
+   "query_id": "q08",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 0,
+   "reason": "E-commerce data engineer building pipelines, not a frontend engineer."
+  },
+  {
+   "query_id": "q08",
+   "resume_path": "resumes/resume_26.txt",
+   "grade": 0,
+   "reason": "Ruby on Rails backend developer for marketplaces with no React work."
+  },
+  {
+   "query_id": "q08",
+   "resume_path": "resumes/resume_12.txt",
+   "grade": 1,
+   "reason": "TypeScript frontend developer with component libraries and page-load optimization, but uses Vue.js rather than React."
+  },
+  {
+   "query_id": "q08",
+   "resume_path": "resumes/resume_07.txt",
+   "grade": 0,
+   "reason": "Retail QA engineer automating Selenium tests, not a frontend developer."
+  },
+  {
+   "query_id": "q08",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 0,
+   "reason": "Java/Spring Boot backend technical lead for e-commerce with no React or TypeScript frontend work."
+  },
+  {
+   "query_id": "q08",
+   "resume_path": "resumes/resume_16.txt",
+   "grade": 0,
+   "reason": "Recent Java/C++ graduate with React only listed and no frontend work shown."
+  },
+  {
+   "query_id": "q09",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 0,
+   "reason": "Backend developer who deployed Docker services to AWS ECS, with no Kubernetes or DevOps role."
+  },
+  {
+   "query_id": "q09",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 0,
+   "reason": "Go backend engineer who integrated Docker into CI/CD; Kubernetes and AWS are only listed."
+  },
+  {
+   "query_id": "q09",
+   "resume_path": "resumes/resume_25.txt",
+   "grade": 1,
+   "reason": "Graduate who deployed a Dockerized app to AWS EC2 via GitHub Actions in DevOps labs, but with only basic Kubernetes."
+  },
+  {
+   "query_id": "q09",
+   "resume_path": "resumes/resume_19.txt",
+   "grade": 2,
+   "reason": "SRE who migrated microservices to AWS EKS with Terraform and Helm and runs Prometheus/Grafana SLOs."
+  },
+  {
+   "query_id": "q09",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 0,
+   "reason": "Full-stack web developer with Docker, Kubernetes and AWS listed but not used in the described work."
+  },
+  {
+   "query_id": "q09",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 0,
+   "reason": "Data engineer on Airflow/Spark with Docker only listed and no Kubernetes."
+  },
+  {
+   "query_id": "q09",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 1,
+   "reason": "Principal engineer listing Kubernetes, Docker, Helm and AWS with SRE practices, but whose described work is Java platform architecture."
+  },
+  {
+   "query_id": "q09",
+   "resume_path": "resumes/resume_24.txt",
+   "grade": 1,
+   "reason": "Cloud engineer operating 40+ Kubernetes clusters with Terraform, but on GCP rather than AWS."
+  },
+  {
+   "query_id": "q09",
+   "resume_path": "resumes/resume_13.txt",
+   "grade": 1,
+   "reason": "Solutions architect with AWS, EKS container orchestration and Terraform, an advisory role rather than hands-on DevOps."
+  },
+  {
+   "query_id": "q09",
+   "resume_path": "resumes/resume_26.txt",
+   "grade": 0,
+   "reason": "Ruby on Rails backend developer with Docker and AWS listed but no Kubernetes or operations role."
+  },
+  {
+   "query_id": "q09",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 0,
+   "reason": "Python backend developer who deployed Docker containers to Elastic Beanstalk, without Kubernetes."
+  },
+  {
+   "query_id": "q09",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 1,
+   "reason": "Java technical lead running Docker/Kubernetes microservices on AWS EKS with ArgoCD, adjacent to DevOps but primarily a developer lead."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 1,
+   "reason": "Full-stack developer using React on the front end, but with Django/PostgreSQL instead of Node.js and MongoDB."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 0,
+   "reason": "Go/PostgreSQL backend engineer with none of the MERN stack."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_26.txt",
+   "grade": 0,
+   "reason": "Ruby on Rails backend developer with no Node.js, React or MongoDB."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 0,
+   "reason": "Python/Django backend developer with no Node.js, React or MongoDB."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_16.txt",
+   "grade": 0,
+   "reason": "Recent Java/C++ graduate with React and Node.js only listed and no MongoDB."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 0,
+   "reason": "Python/Flask healthtech backend developer with no JavaScript stack."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 0,
+   "reason": "Java/Spring Boot technical lead with MongoDB listed but no Node.js or React."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 0,
+   "reason": "Data engineer building Spark/Airflow pipelines, not a full-stack developer."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_02.txt",
+   "grade": 1,
+   "reason": "React front-end graduate with project and freelance work, missing Node.js and MongoDB."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 2,
+   "reason": "Full-stack developer who built a Next.js/React front-end and refactored Node.js APIs, with MongoDB listed."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_28.txt",
+   "grade": 0,
+   "reason": "Angular frontend developer with no React, Node.js or MongoDB."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_12.txt",
+   "grade": 0,
+   "reason": "Vue.js frontend developer with no React, Node.js or MongoDB."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_08.txt",
+   "grade": 0,
+   "reason": "Android Kotlin developer using Firebase, not a web full-stack developer."
+  },
+  {
+   "query_id": "q10",
+   "resume_path": "resumes/resume_04.txt",
+   "grade": 2,
+   "reason": "Five years building MERN e-commerce platforms with Node.js REST APIs, React UIs and optimized MongoDB schemas."
+  },
+  {
+   "query_id": "q11",
+   "resume_path": "resumes/resume_13.txt",
+   "grade": 1,
+   "reason": "Solutions architect who designed container orchestration on EKS with Terraform and GitLab/Jenkins CI/CD, but in an advisory role rather than hands-on platform work."
+  },
+  {
+   "query_id": "q11",
+   "resume_path": "resumes/resume_24.txt",
+   "grade": 2,
+   "reason": "Cloud engineer operating 40+ GKE clusters with Helm/ArgoCD, Terraform provisioning and GitLab CI/GitHub Actions."
+  },
+  {
+   "query_id": "q11",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 1,
+   "reason": "Backend engineer who integrated Docker and automated CI/CD pipelines, with Kubernetes only listed and no Terraform."
+  },
+  {
+   "query_id": "q11",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 0,
+   "reason": "Backend developer with GitHub Actions test pipelines and Docker on ECS, but no Kubernetes or infrastructure as code."
+  },
+  {
+   "query_id": "q11",
+   "resume_path": "resumes/resume_08.txt",
+   "grade": 0,
+   "reason": "Android developer whose only overlap is a GitHub Actions CI/CD pipeline."
+  },
+  {
+   "query_id": "q11",
+   "resume_path": "resumes/resume_25.txt",
+   "grade": 1,
+   "reason": "Graduate with Docker, GitHub Actions CI/CD and Ansible labs, but only basic Kubernetes and no Terraform."
+  },
+  {
+   "query_id": "q11",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 0,
+   "reason": "Full-stack web developer with Docker, Kubernetes and CI/CD only listed and not used in the described work."
+  },
+  {
+   "query_id": "q11",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 1,
+   "reason": "Principal engineer listing Kubernetes, Helm and Terraform with SRE practices, but whose described work is Java platform architecture."
+  },
+  {
+   "query_id": "q11",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 0,
+   "reason": "Data engineer with Docker and Terraform only listed and no container orchestration."
+  },
+  {
+   "query_id": "q11",
+   "resume_path": "resumes/resume_19.txt",
+   "grade": 2,
+   "reason": "SRE who migrated microservices to AWS EKS using Terraform and Helm and automated deployments."
+  },
+  {
+   "query_id": "q11",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 1,
+   "reason": "Technical lead running Docker/Kubernetes microservices with Jenkins, GitLab CI and ArgoCD, but no Terraform and primarily a developer."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_26.txt",
+   "grade": 1,
+   "reason": "Architected a payment processing system with PostgreSQL, but the visible work is service architecture rather than database tuning."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_29.txt",
+   "grade": 1,
+   "reason": "Data analyst running pipelines over POS transaction data with SQL, but analyzing data rather than building or tuning the databases."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 2,
+   "reason": "Built payment-processing APIs handling >10K transactions/day and optimized PostgreSQL queries to cut response time by 30%."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_03.txt",
+   "grade": 0,
+   "reason": "Healthcare data scientist with no payments or database engineering work."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_04.txt",
+   "grade": 1,
+   "reason": "Integrated Stripe/PayPal payments and optimized MongoDB schemas, but with a NoSQL rather than relational database."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 1,
+   "reason": "Data engineer modelling e-commerce order data with PostgreSQL/MySQL and star schemas, but in warehousing rather than transactional payment systems."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 1,
+   "reason": "Built telecom charging and CDR billing pipelines, but moved them off Oracle onto Cassandra and Kafka rather than tuning relational databases."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 1,
+   "reason": "E-commerce technical lead with PostgreSQL/MySQL and PCI-DSS listed, but no visible database tuning work."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_10.txt",
+   "grade": 0,
+   "reason": "Data science graduate who wrote SQL queries for academic analysis, not database engineering for payments."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 2,
+   "reason": "Fintech backend engineer who developed PostgreSQL schemas and optimized queries for 25% faster retrieval behind 10k+ RPS APIs."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 1,
+   "reason": "Optimized PostgreSQL queries and added Redis caching, but for a healthcare platform rather than payments."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_18.txt",
+   "grade": 0,
+   "reason": "SaaS product manager whose SQL use is for analytics, not database engineering."
+  },
+  {
+   "query_id": "q12",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 0,
+   "reason": "Edtech full-stack developer with PostgreSQL only listed and no payments work."
+  },
+  {
+   "query_id": "q13",
+   "resume_path": "resumes/resume_10.txt",
+   "grade": 0,
+   "reason": "Data science graduate with academic SQL and Power BI work but no ML and no clinical data."
+  },
+  {
+   "query_id": "q13",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 0,
+   "reason": "Java e-commerce technical lead with no ML or healthcare work."
+  },
+  {
+   "query_id": "q13",
+   "resume_path": "resumes/resume_24.txt",
+   "grade": 0,
+   "reason": "Media-streaming cloud engineer with no ML or healthcare work."
+  },
+  {
+   "query_id": "q13",
+   "resume_path": "resumes/resume_18.txt",
+   "grade": 0,
+   "reason": "SaaS product manager with no ML or clinical data work."
+  },
+  {
+   "query_id": "q13",
+   "resume_path": "resumes/resume_29.txt",
+   "grade": 1,
+   "reason": "Data analyst doing statistical analysis in Python, an adjacent data role with no ML or clinical data."
+  },
+  {
+   "query_id": "q13",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 1,
+   "reason": "Built FHIR-compliant EHR endpoints with HIPAA-compliant encryption, but as a backend developer rather than applying ML."
+  },
+  {
+   "query_id": "q13",
+   "resume_path": "resumes/resume_27.txt",
+   "grade": 0,
+   "reason": "Banking security engineer focused on PCI-DSS and penetration testing, not ML or clinical data."
+  },
+  {
+   "query_id": "q13",
+   "resume_path": "resumes/resume_03.txt",
+   "grade": 2,
+   "reason": "Healthcare data scientist who built patient-readmission ML models with Python/SQL and lists clinical data management."
+  },
+  {
+   "query_id": "q13",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 0,
+   "reason": "E-commerce data engineer with no ML modelling or clinical data."
+  },
+  {
+   "query_id": "q13",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 0,
+   "reason": "Telecom distributed-systems engineer with no ML or healthcare work."
+  },
+  {
+   "query_id": "q13",
+   "resume_path": "resumes/resume_23.txt",
+   "grade": 1,
+   "reason": "Data scientist applying scikit-learn models to insurance claims, with no clinical data or HIPAA awareness."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 0,
+   "reason": "Python/Flask backend developer with no frontend work."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_08.txt",
+   "grade": 0,
+   "reason": "Android Kotlin developer building mobile apps, not web single-page apps."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_26.txt",
+   "grade": 0,
+   "reason": "Ruby on Rails backend developer with no frontend work."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_28.txt",
+   "grade": 2,
+   "reason": "Angular SPA developer who built reusable TypeScript component libraries adopted by 4 teams and improved page load by 35%."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 1,
+   "reason": "Built a Next.js LMS front-end with a performance focus, but is full-stack and shows no reusable component library work."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_04.txt",
+   "grade": 1,
+   "reason": "MERN full-stack developer who built React UIs and improved page load, but shows no component library work."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 0,
+   "reason": "Python/Django backend developer with no frontend work."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_16.txt",
+   "grade": 0,
+   "reason": "Recent Java/C++ graduate with React only listed and no frontend work shown."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_02.txt",
+   "grade": 2,
+   "reason": "Front-end developer who built a React/Redux single-page student portal with dynamic routing and a custom React component library, though without performance work."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 0,
+   "reason": "Telecom distributed-systems principal engineer with no frontend work."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_12.txt",
+   "grade": 2,
+   "reason": "Vue.js frontend developer who built a Storybook component library and cut page load time 20% through code splitting and lazy loading."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_17.txt",
+   "grade": 0,
+   "reason": "iOS Swift developer building mobile apps, not web single-page apps."
+  },
+  {
+   "query_id": "q14",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 1,
+   "reason": "Full-stack developer who built a React/Redux citizen portal, with no component library or performance-tuning work."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_02.txt",
+   "grade": 1,
+   "reason": "React front-end developer who owns the UI but has no backend API or NoSQL work."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 0,
+   "reason": "Java/Spring Boot backend lead with MongoDB listed but no JavaScript UI work."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 0,
+   "reason": "Python/Flask backend developer with PostgreSQL and no JavaScript or NoSQL."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_28.txt",
+   "grade": 0,
+   "reason": "Angular frontend developer who consumes APIs but does not build them or use a NoSQL store."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_04.txt",
+   "grade": 2,
+   "reason": "MERN developer who built Node.js REST APIs, React UIs and optimized MongoDB schemas for e-commerce platforms."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_12.txt",
+   "grade": 0,
+   "reason": "Vue.js frontend developer with no API or NoSQL work."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 1,
+   "reason": "Owns both API and UI on a Django/React portal, but the backend is Python and the store is PostgreSQL rather than NoSQL."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_08.txt",
+   "grade": 0,
+   "reason": "Android Kotlin developer using Firebase, not a JavaScript developer."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 0,
+   "reason": "Data engineer with MongoDB listed but no JavaScript API or UI work."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 0,
+   "reason": "Go/PostgreSQL backend engineer with no UI or NoSQL work."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 2,
+   "reason": "Full-stack JavaScript developer who built a Next.js UI and refactored Node.js APIs, with MongoDB listed."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 0,
+   "reason": "Python/Django backend developer with no JavaScript UI or NoSQL work."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_16.txt",
+   "grade": 0,
+   "reason": "Recent Java/C++ graduate with React and Node.js only listed and no NoSQL."
+  },
+  {
+   "query_id": "q15",
+   "resume_path": "resumes/resume_17.txt",
+   "grade": 0,
+   "reason": "iOS Swift developer, not a JavaScript developer."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 2,
+   "reason": "Backend engineer who built Go REST APIs and containerized them with Docker and automated CI/CD for daily deployments, with AWS listed."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 1,
+   "reason": "Builds Django backends for a government portal and lists Docker, Jenkins and AWS, but no cloud deployment is described."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 2,
+   "reason": "Built Python/Flask REST APIs and deployed them as containerized microservices on Docker and AWS ECS."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_28.txt",
+   "grade": 0,
+   "reason": "Angular frontend developer with no backend or cloud deployment work."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 2,
+   "reason": "Technical lead who built Java microservices and runs them on Docker/Kubernetes on AWS EKS with CI/CD."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_24.txt",
+   "grade": 1,
+   "reason": "Cloud engineer who operates GKE infrastructure end to end, but mainly runs media pipelines rather than building backend services."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 2,
+   "reason": "Principal engineer who designed and shipped event-sourced backend services and lists Kubernetes, Docker, Terraform and AWS."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 1,
+   "reason": "Full-stack developer who refactored Node.js APIs and lists AWS EC2/S3, but cloud deployment is not described."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_25.txt",
+   "grade": 1,
+   "reason": "Graduate who deployed a Dockerized web app to AWS EC2 via GitHub Actions, but has no backend service development."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 2,
+   "reason": "Python/Django backend developer who built payment APIs and deployed Docker containers to AWS Elastic Beanstalk."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_13.txt",
+   "grade": 1,
+   "reason": "Solutions architect who led cloud migrations to AWS/Azure, focused on design and advisory rather than building services."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_19.txt",
+   "grade": 1,
+   "reason": "SRE who migrated microservices to AWS EKS, strong on deployment but not shown building the services."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 1,
+   "reason": "Data engineer running PySpark pipelines on AWS EMR, which are data pipelines rather than backend services."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_26.txt",
+   "grade": 2,
+   "reason": "Senior backend developer who built Rails microservices and cut deployment time from 45 to 12 minutes, with Docker and AWS."
+  },
+  {
+   "query_id": "q16",
+   "resume_path": "resumes/resume_27.txt",
+   "grade": 0,
+   "reason": "Security engineer doing penetration testing, not building or deploying backend services."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 0,
+   "reason": "Go backend engineer with PostgreSQL but no Python data analysis."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_03.txt",
+   "grade": 2,
+   "reason": "Data scientist who analyzed clinical data in Python and SQL to optimize workflows; the ML focus is allowed by the query."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 0,
+   "reason": "Full-stack Django/React developer with no data analysis work."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_07.txt",
+   "grade": 0,
+   "reason": "QA engineer using Python for Selenium tests, with SQL only listed and no data analysis."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 1,
+   "reason": "Data engineer with strong Python and SQL who builds pipelines rather than doing analysis."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_10.txt",
+   "grade": 2,
+   "reason": "Data science graduate who cleaned and analyzed datasets with SQL and Python (pandas, NumPy) and ran statistical analysis."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 0,
+   "reason": "Python backend developer using SQL for APIs, not data analysis."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_16.txt",
+   "grade": 0,
+   "reason": "Recent Java/C++ graduate with Python and SQL only listed."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 0,
+   "reason": "Java distributed-systems engineer with Python and SQL as minor skills and no analysis work."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_27.txt",
+   "grade": 0,
+   "reason": "Security engineer using Python for scan automation, with no SQL or data analysis role."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_29.txt",
+   "grade": 2,
+   "reason": "Data analyst using Python (pandas, NumPy) and SQL to clean, model and report on retail data."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 0,
+   "reason": "Python backend developer optimizing database queries, not doing data analysis."
+  },
+  {
+   "query_id": "q17",
+   "resume_path": "resumes/resume_23.txt",
+   "grade": 2,
+   "reason": "Data scientist using pandas, NumPy and SQL on insurance data, with statistical modelling and visualization."
+  },
+  {
+   "query_id": "q18",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 1,
+   "reason": "Lists OAuth2/JWT security and PCI-DSS compliance, but works in e-commerce and no compliance work is described."
+  },
+  {
+   "query_id": "q18",
+   "resume_path": "resumes/resume_19.txt",
+   "grade": 0,
+   "reason": "SRE focused on reliability and deployments with no security, compliance or regulated-industry work."
+  },
+  {
+   "query_id": "q18",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 2,
+   "reason": "Fintech backend engineer focused on security who worked with security teams to implement compliance."
+  },
+  {
+   "query_id": "q18",
+   "resume_path": "resumes/resume_03.txt",
+   "grade": 1,
+   "reason": "Works in healthcare, a regulated industry, but the resume shows no security or compliance work."
+  },
+  {
+   "query_id": "q18",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 0,
+   "reason": "Telecom platform engineer with no security or compliance work shown."
+  },
+  {
+   "query_id": "q18",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 2,
+   "reason": "Government developer who implemented role-based access control and encryption at rest and handles privacy impact assessments and data-protection standards."
+  },
+  {
+   "query_id": "q18",
+   "resume_path": "resumes/resume_13.txt",
+   "grade": 2,
+   "reason": "Solutions architect who delivered security reviews and compliance certifications with SOC2, ISO 27001, IAM and KMS for enterprise clients."
+  },
+  {
+   "query_id": "q18",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 0,
+   "reason": "E-commerce data engineer with no security or compliance work."
+  },
+  {
+   "query_id": "q18",
+   "resume_path": "resumes/resume_23.txt",
+   "grade": 1,
+   "reason": "Works in insurance, a regulated industry, but shows no security or compliance work."
+  },
+  {
+   "query_id": "q18",
+   "resume_path": "resumes/resume_27.txt",
+   "grade": 2,
+   "reason": "Bank security engineer running penetration tests and ensuring PCI-DSS, SOX and SOC 2 compliance."
+  },
+  {
+   "query_id": "q18",
+   "resume_path": "resumes/resume_07.txt",
+   "grade": 0,
+   "reason": "Retail QA engineer with no security or compliance work."
+  },
+  {
+   "query_id": "q18",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 2,
+   "reason": "Healthtech backend developer who ensured HIPAA-compliant encryption at rest and in transit for patient data."
+  },
+  {
+   "query_id": "q19",
+   "resume_path": "resumes/resume_28.txt",
+   "grade": 1,
+   "reason": "Strong modern JavaScript/TypeScript frontend developer, but a senior engineer with 6 years rather than early-career."
+  },
+  {
+   "query_id": "q19",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 0,
+   "reason": "Senior Java technical lead with no JavaScript focus."
+  },
+  {
+   "query_id": "q19",
+   "resume_path": "resumes/resume_31.txt",
+   "grade": 2,
+   "reason": "Developer with two years of experience using Next.js, TypeScript, Node.js and ES6+ JavaScript."
+  },
+  {
+   "query_id": "q19",
+   "resume_path": "resumes/resume_01.txt",
+   "grade": 0,
+   "reason": "Python/Django backend developer with no JavaScript work."
+  },
+  {
+   "query_id": "q19",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 0,
+   "reason": "Early-career Python/Flask backend developer with no JavaScript."
+  },
+  {
+   "query_id": "q19",
+   "resume_path": "resumes/resume_04.txt",
+   "grade": 1,
+   "reason": "Modern JavaScript/TypeScript MERN developer, but with 5 years rather than early-career."
+  },
+  {
+   "query_id": "q19",
+   "resume_path": "resumes/resume_26.txt",
+   "grade": 0,
+   "reason": "Senior Ruby on Rails backend developer with no JavaScript focus."
+  },
+  {
+   "query_id": "q19",
+   "resume_path": "resumes/resume_12.txt",
+   "grade": 2,
+   "reason": "Frontend developer with 3 years using Vue.js, TypeScript and ES6+ JavaScript."
+  },
+  {
+   "query_id": "q19",
+   "resume_path": "resumes/resume_02.txt",
+   "grade": 2,
+   "reason": "Recent graduate who built React/Redux apps with ES6+ JavaScript in university and freelance projects."
+  },
+  {
+   "query_id": "q19",
+   "resume_path": "resumes/resume_21.txt",
+   "grade": 1,
+   "reason": "Developer with 3 years who uses React and JavaScript on the front end, but whose main language is Python/Django."
+  },
+  {
+   "query_id": "q19",
+   "resume_path": "resumes/resume_08.txt",
+   "grade": 0,
+   "reason": "Android Kotlin developer with 6 years and no JavaScript."
+  },
+  {
+   "query_id": "q19",
+   "resume_path": "resumes/resume_16.txt",
+   "grade": 1,
+   "reason": "Recent graduate who lists JavaScript, React and Node.js, but whose shown work is Java and C++."
+  },
+  {
+   "query_id": "q20",
+   "resume_path": "resumes/resume_07.txt",
+   "grade": 0,
+   "reason": "QA engineer with Jenkins CI but no infrastructure automation or monitoring."
+  },
+  {
+   "query_id": "q20",
+   "resume_path": "resumes/resume_24.txt",
+   "grade": 2,
+   "reason": "Cloud engineer automating infrastructure with Terraform/Ansible and monitoring with Prometheus, Grafana and OpenTelemetry, though using Cloud Logging rather than ELK."
+  },
+  {
+   "query_id": "q20",
+   "resume_path": "resumes/resume_14.txt",
+   "grade": 0,
+   "reason": "Go backend engineer with no monitoring stack or infrastructure automation."
+  },
+  {
+   "query_id": "q20",
+   "resume_path": "resumes/resume_22.txt",
+   "grade": 1,
+   "reason": "Lists Prometheus, Grafana, Terraform and SRE practices, but the described work is Java platform architecture."
+  },
+  {
+   "query_id": "q20",
+   "resume_path": "resumes/resume_13.txt",
+   "grade": 1,
+   "reason": "Solutions architect automating infrastructure with Terraform and Ansible, but with no Prometheus, Grafana or ELK monitoring."
+  },
+  {
+   "query_id": "q20",
+   "resume_path": "resumes/resume_15.txt",
+   "grade": 0,
+   "reason": "Data engineer with Terraform and Elasticsearch only listed and no monitoring work."
+  },
+  {
+   "query_id": "q20",
+   "resume_path": "resumes/resume_19.txt",
+   "grade": 2,
+   "reason": "SRE who automated infrastructure with Terraform/Ansible and established SLOs using Prometheus and Grafana, though ELK is not mentioned."
+  },
+  {
+   "query_id": "q20",
+   "resume_path": "resumes/resume_25.txt",
+   "grade": 1,
+   "reason": "Graduate who automated servers with Ansible and monitored containers with Prometheus/Grafana in lab projects, at a basic level."
+  },
+  {
+   "query_id": "q20",
+   "resume_path": "resumes/resume_30.txt",
+   "grade": 1,
+   "reason": "Lists Prometheus, Grafana and the ELK stack, but as a developer technical lead rather than an infrastructure engineer."
+  },
+  {
+   "query_id": "q20",
+   "resume_path": "resumes/resume_27.txt",
+   "grade": 0,
+   "reason": "Security engineer monitoring with Splunk and QRadar SIEM, not infrastructure monitoring with Prometheus, Grafana or ELK."
+  },
+  {
+   "query_id": "q20",
+   "resume_path": "resumes/resume_20.txt",
+   "grade": 0,
+   "reason": "Backend developer with no infrastructure automation or monitoring stack."
+  }
+ ]
+}

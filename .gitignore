@@ -9,3 +9,6 @@ temp_jd.txt
 
 # Eval embedding cache (Cohere query embeddings)
 eval/.cache/
+.vscode/
+after.json
+baseline.json
