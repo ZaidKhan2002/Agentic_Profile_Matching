@@ -208,3 +208,12 @@ def test_final_recommendation_retries_on_prefixed_moderation_tag(monkeypatch):
     result = matching_agent.final_recommendation(state)
     assert len(calls) == 2
     assert result["candidate_shortlist"][0]["final_verdict"]["recommendation"] == "hire"
+
+
+def test_records_the_model_the_api_reports(use_client, sleeps, monkeypatch):
+    monkeypatch.setattr(matching_agent, "last_response_model", None)
+    response = reply("hello")
+    response.model = "some-vendor/some-model:free"
+    use_client(response)
+    call_llm("hi")
+    assert matching_agent.last_response_model == "some-vendor/some-model:free"

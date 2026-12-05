@@ -24,6 +24,7 @@ python3 -m rag_engine.resume_rag --ingest  # build/refresh chroma_db/ from resum
 python3 -m rag_engine.resume_rag           # print ChromaDB item count
 python3 -m eval.make_pool   # blind judging pool (top 10 of each mode, unioned) -> eval/pool.json
 python3 -m eval.run_eval    # score modes against eval/labels.json -> eval/results.md
+python3 -m scripts.injection_eval  # live prompt-injection cases -> eval/injection_results.md (not pytest; resumable, --fresh to rerun all)
 ```
 
 Eval: query embeddings are cached in `eval/.cache/` (git-ignored). `eval/labels.json` and the numbers in `eval/results.md` are never written by hand; `run_eval.py`'s docstring gives the labels format.

@@ -22,6 +22,9 @@ LLM_MAX_ATTEMPTS = 3
 
 _client = None
 
+# model name the API reported for the last successful call (openrouter/free routes between models)
+last_response_model = None
+
 
 class LLMError(Exception):
     """No usable answer could be obtained from the LLM. The original error is __cause__."""
@@ -75,6 +78,9 @@ def call_llm(prompt):
             print(f"[call_llm] Attempt {attempt} failed ({_describe(error)}), retrying in {delay}s")
             time.sleep(delay)
             continue
+
+        global last_response_model
+        last_response_model = getattr(response, "model", None)
 
         # OpenRouter can return a 200 with no choices; treat that like an empty reply
         if not response.choices:
