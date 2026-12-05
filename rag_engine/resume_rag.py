@@ -58,7 +58,6 @@ def extract_years_experience(chunks):
     Looks for a pattern like '3 years' or 'Fresh graduate' in the SUMMARY section.
     Returns an integer (0 if fresh graduate / not found).
     """
-    summary = chunks.get("SUMMARY", "") + " " + chunks.get("NAME", "")
     full_text_to_search = chunks.get("SUMMARY", "")
 
     match = re.search(r"(\d+)\+?\s+years?", full_text_to_search, re.IGNORECASE)

@@ -623,7 +623,7 @@ User's question: "{user_msg}"
 """
 
     answer = call_llm_text(prompt, min_len=15, label="Answer")
-    print(f"[explain_ranking] Answered question")
+    print("[explain_ranking] Answered question")
 
     state["conversation_history"].append({"role": "assistant", "content": answer})
     print(f"\n{answer}\n")

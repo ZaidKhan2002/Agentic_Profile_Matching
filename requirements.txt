@@ -1,4 +1,6 @@
-# Direct dependencies only, pinned to the versions this was developed with (Python 3.10).
+# Runtime dependencies only, pinned to the versions this was developed with (Python 3.10).
+# Dev tools (pytest, ruff) are in requirements-dev.txt. pypdf and python-docx are optional:
+# file_assistant/fs_tool.py reads PDF/DOCX only when they are installed.
 chromadb==1.5.9
 cohere==7.1.1
 langgraph==1.2.11
