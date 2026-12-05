@@ -18,8 +18,9 @@ Agentic_Profile_Matching/
 ├── job_descriptions/           # Synthetic job descriptions (6 files)
 ├── chroma_db/                  # Persisted vector store (generated locally, git-ignored)
 ├── matching_agent.py            # The LangGraph agent — state, nodes, edges, CLI loop
-├── state_machine_diagram.md      # Mermaid diagram of the full graph
-├── test_scenarios.md              # 6 documented conversation flows + known edge cases
+├── docs/
+│   ├── state_machine_diagram.md   # Mermaid diagram of the full graph
+│   └── test_scenarios.md          # 6 documented conversation flows + known edge cases
 ├── tests/                         # Offline unit tests (mocked LLM)
 ├── ISSUES.md                      # Known, not-yet-fixed bugs
 └── requirements.txt
@@ -79,7 +80,7 @@ START → parse_jd → extract_requirements → search_resumes → generate_repo
                                                         human_feedback (loop back)
 ```
 
-See `state_machine_diagram.md` for the full Mermaid diagram (renders natively on GitHub).
+See [`docs/state_machine_diagram.md`](docs/state_machine_diagram.md) for the full Mermaid diagram (renders natively on GitHub).
 
 ## Nodes
 

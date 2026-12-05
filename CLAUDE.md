@@ -29,7 +29,7 @@ python3 -m scripts.injection_eval  # live prompt-injection cases -> eval/injecti
 
 Eval: query embeddings are cached in `eval/.cache/` (git-ignored). `eval/labels.json` and the numbers in `eval/results.md` are never written by hand; `run_eval.py`'s docstring gives the labels format.
 
-Offline tests (mocked LLM and `time.sleep`, no API keys needed): `python3 -m pytest`. Some tests use pytest fixtures, so `unittest discover` does not run them all. There is no linter or build. `test_scenarios.md` records manual conversation runs. Every run makes live, paid or rate-limited API calls (OpenRouter `openrouter/free`, Cohere `embed-english-v3.0`).
+Offline tests (mocked LLM and `time.sleep`, no API keys needed): `python3 -m pytest`. Some tests use pytest fixtures, so `unittest discover` does not run them all. There is no linter or build. `docs/test_scenarios.md` records manual conversation runs. Every run makes live, paid or rate-limited API calls (OpenRouter `openrouter/free`, Cohere `embed-english-v3.0`).
 
 ## Agent flow (`matching_agent.py`)
 
