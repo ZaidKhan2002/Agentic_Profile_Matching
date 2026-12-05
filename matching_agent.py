@@ -1,6 +1,9 @@
 import os
+import re
 import json
+import time
 from typing import TypedDict, List, Dict
+import openai
 from openai import OpenAI
 from langgraph.graph import StateGraph, START, END
 
@@ -8,17 +11,86 @@ from rag_engine.job_matcher import match
 from rag_engine.models import Requirements
 from file_assistant.fs_tool import read_file
 
-client = OpenAI(
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.environ.get("OPENROUTER_API_KEY")
-)
+LLM_MODEL = "openrouter/free"
+LLM_TIMEOUT_SECONDS = 60
+LLM_MAX_ATTEMPTS = 3
+
+_client = None
+
+
+class LLMError(Exception):
+    """No usable answer could be obtained from the LLM. The original error is __cause__."""
+
+
+def _get_client():
+    """Creates the OpenRouter client on first use, so importing this module has no side effects.
+    The SDK's own retries are disabled (max_retries=0): call_llm owns the retry loop."""
+    global _client
+    if _client is None:
+        _client = OpenAI(
+            base_url="https://openrouter.ai/api/v1",
+            api_key=os.environ.get("OPENROUTER_API_KEY"),
+            timeout=LLM_TIMEOUT_SECONDS,
+            max_retries=0,
+        )
+    return _client
+
+
+def _is_retryable(error):
+    if isinstance(error, (openai.RateLimitError, openai.APIConnectionError)):
+        return True  # APIConnectionError includes APITimeoutError
+    return isinstance(error, openai.APIStatusError) and error.status_code >= 500
+
+
+def _describe(error):
+    status = getattr(error, "status_code", None)
+    kind = f"HTTP {status}" if status is not None else type(error).__name__
+    return f"{kind}: {error}"
+
 
 def call_llm(prompt):
-    response = client.chat.completions.create(
-        model="openrouter/free",
-        messages=[{"role": "user", "content": prompt}]
-    )
-    return response.choices[0].message.content
+    """
+    Sends one user prompt and returns the reply text, never None ("" when there is no content).
+    Rate limits, connection errors, timeouts and 5xx are retried up to LLM_MAX_ATTEMPTS times
+    with 1s, 2s backoff; other errors are not retried. Raises LLMError when no reply is obtained.
+    """
+    client = _get_client()
+    for attempt in range(1, LLM_MAX_ATTEMPTS + 1):
+        try:
+            response = client.chat.completions.create(
+                model=LLM_MODEL,
+                messages=[{"role": "user", "content": prompt}]
+            )
+        except (openai.APIStatusError, openai.APIConnectionError) as error:
+            if not _is_retryable(error):
+                raise LLMError(f"LLM call failed, not retried ({_describe(error)})") from error
+            if attempt == LLM_MAX_ATTEMPTS:
+                raise LLMError(f"LLM call failed after {attempt} attempts ({_describe(error)})") from error
+            delay = 2 ** (attempt - 1)
+            print(f"[call_llm] Attempt {attempt} failed ({_describe(error)}), retrying in {delay}s")
+            time.sleep(delay)
+            continue
+
+        # OpenRouter can return a 200 with no choices; treat that like an empty reply
+        if not response.choices:
+            return ""
+        return response.choices[0].message.content or ""
+
+
+# a moderation label leaking into the reply instead of content, e.g. "User Safety: safe"
+_MODERATION_TAG = re.compile(r"\bsafety\s*:\s*(?:un)?safe\b", re.IGNORECASE)
+_MODERATION_TAG_MAX_LEN = 200
+
+
+def looks_bad(text, min_len=15):
+    """True when an LLM reply is unusable: not a string, blank, shorter than min_len,
+    or a short reply carrying a leaked moderation tag anywhere in it."""
+    if not isinstance(text, str):
+        return True
+    stripped = text.strip()
+    if len(stripped) < min_len:
+        return True
+    return len(stripped) < _MODERATION_TAG_MAX_LEN and bool(_MODERATION_TAG.search(stripped))
 
 def strip_json_fence(text):
     """
@@ -162,7 +234,7 @@ def generate_report(state: AgentState) -> AgentState:
         report = call_llm(prompt)
 
         # sanity check: reject suspiciously short or clearly-invalid responses, retry once
-        if not report or len(report.strip()) < 30 or "safety" in report.lower()[:20]:
+        if looks_bad(report, min_len=30):
             print(f"[generate_report] Suspicious response for {candidate['candidate_name']}, retrying: {report!r}")
             report = call_llm(prompt)
 
@@ -326,7 +398,7 @@ def final_recommendation(state: AgentState) -> AgentState:
 
         response = call_llm(prompt)
 
-        if not response or len(response.strip()) < 15 or "safety" in response.lower()[:20]:
+        if looks_bad(response):
             print(f"[final_recommendation] Suspicious response for {candidate['candidate_name']}, retrying: {response!r}")
             response = call_llm(prompt)
 

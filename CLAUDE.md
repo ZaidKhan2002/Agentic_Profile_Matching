@@ -28,7 +28,7 @@ python3 -m eval.run_eval    # score modes against eval/labels.json -> eval/resul
 
 Eval: query embeddings are cached in `eval/.cache/` (git-ignored). `eval/labels.json` and the numbers in `eval/results.md` are never written by hand; `run_eval.py`'s docstring gives the labels format.
 
-Offline unit tests (mocked LLM, no API keys needed): `python3 -m unittest discover -s tests -t .`. There is no linter or build. `test_scenarios.md` records manual conversation runs. Every run makes live, paid or rate-limited API calls (OpenRouter `openrouter/free`, Cohere `embed-english-v3.0`).
+Offline tests (mocked LLM and `time.sleep`, no API keys needed): `python3 -m pytest`. Some tests use pytest fixtures, so `unittest discover` does not run them all. There is no linter or build. `test_scenarios.md` records manual conversation runs. Every run makes live, paid or rate-limited API calls (OpenRouter `openrouter/free`, Cohere `embed-english-v3.0`).
 
 ## Agent flow (`matching_agent.py`)
 
@@ -60,7 +60,8 @@ The JD is embedded and the 40 nearest chunks are fetched. Chunks are grouped per
 
 - **Refined requirements do not reach the search.** `search_resumes` writes the raw JD text to `temp_jd.txt` (git-ignored, overwritten on every run) and calls `match_resumes_to_job`, which re-derives must-have skills and minimum years from the JD text with regex. Changes in `state["requirements"]` (for example "only need 3+ years") affect only the LLM prompts in `generate_report`, `final_recommendation` and `interview_questions`, not filtering or scoring. Fixing this means passing the requirements into the matcher.
 - The `research` intent re-runs the same search on the same JD; no new input feeds it.
-- `strip_json_fence()` must be applied before every `json.loads` on LLM output. The model also sometimes returns `"User Safety: safe"` instead of content; that is why the sanity check and retry exist.
+- `strip_json_fence()` must be applied before every `json.loads` on LLM output. The model also sometimes returns a moderation tag such as `"User Safety: safe"` instead of content; `looks_bad()` detects it (anywhere in a reply under 200 chars) and the nodes retry once.
+- `call_llm()` never returns `None` and retries rate limits, connection errors, timeouts and 5xx (3 attempts, 1s/2s backoff via `time.sleep`); otherwise it raises `LLMError` with the original error as `__cause__`. The client has `max_retries=0` so the SDK does not retry on top of it.
 - `extract_requirements` has a safety net that restores skill lists the LLM empties during refinement. Keep it if you change that prompt.
-- The Cohere client and ChromaDB collection are created lazily by `_get_cohere()` / `_get_collection()` in each `rag_engine` module, and the OpenRouter client by `_get_client()` in `llm_file_assistant.py`, whose demo `run_query` now runs only under `__main__`. Do not reintroduce module-level clients or calls: importing must stay free of side effects.
+- The Cohere client and ChromaDB collection are created lazily by `_get_cohere()` / `_get_collection()` in each `rag_engine` module, and the OpenRouter client by `_get_client()` in `matching_agent.py` and in `llm_file_assistant.py`, whose demo `run_query` now runs only under `__main__`. Do not reintroduce module-level clients or calls: importing must stay free of side effects.
 - LLM model is `openrouter/free` everywhere. The free tier rate-limits quickly because each turn makes about one call per candidate per node.
