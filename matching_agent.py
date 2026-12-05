@@ -197,6 +197,22 @@ def call_llm_structured(prompt, model, max_retries=1, fallback=None):
     raise StructuredOutputError(f"{name}: {reason}: {problem}") from cause
 
 
+_PLACEHOLDER_REASONS = {
+    "invalid": "the model returned an invalid answer",
+    "unreachable": "the model could not be reached",
+}
+_PLACEHOLDER = re.compile(r"^[\w ]+ unavailable: (?:" + "|".join(map(re.escape, _PLACEHOLDER_REASONS.values())) + r")$")
+
+
+def _placeholder(label, reason):
+    return f"{label} unavailable: {_PLACEHOLDER_REASONS[reason]}"
+
+
+def is_placeholder(text):
+    """True for the strings call_llm_text returns instead of a real answer."""
+    return isinstance(text, str) and bool(_PLACEHOLDER.match(text))
+
+
 def call_llm_text(prompt, min_len=15, label="Answer"):
     """
     Free-text answer, checked with looks_bad. One retry, and the retry is checked too.
@@ -208,13 +224,13 @@ def call_llm_text(prompt, min_len=15, label="Answer"):
             text = call_llm(prompt)
         except LLMError as error:
             print(f"[llm] {label}: LLM unavailable ({_short(str(error))}), using placeholder")
-            return f"{label} unavailable: the model could not be reached"
+            return _placeholder(label, "unreachable")
         if not looks_bad(text, min_len=min_len):
             return text
         if attempt == 1:
             print(f"[llm] {label}: invalid answer (attempt 1/2), retrying")
     print(f"[llm] {label}: invalid answer after 2 attempts, using placeholder")
-    return f"{label} unavailable: the model returned an invalid answer"
+    return _placeholder(label, "invalid")
 
 
 def strip_json_fence(text):
@@ -524,6 +540,13 @@ def final_recommendation(state: AgentState) -> AgentState:
     top_candidates = shortlist[:5]
 
     for candidate in top_candidates:
+        if is_placeholder(candidate.get("detailed_report")):
+            # no report to judge: asking the LLM would only produce a verdict from the score alone
+            print(f"[final_recommendation] {candidate['candidate_name']}: report unavailable, skipping LLM call")
+            candidate["final_verdict"] = {"recommendation": "unknown", "confidence": "low",
+                                          "justification": "Could not generate recommendation: candidate report unavailable"}
+            continue
+
         prompt = f"""Based on this candidate's evaluation, give a final hiring recommendation.
 
     Candidate: {candidate['candidate_name']}

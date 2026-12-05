@@ -128,3 +128,35 @@ def test_chat_nodes_pass_good_answers_through(llm, node):
     out = node(state())
     assert out["conversation_history"][-1]["content"] == GOOD
     assert len(prompts) == 1
+
+
+# --- placeholders ------------------------------------------------------------
+
+@pytest.mark.parametrize("label", ["Report", "Comparison", "Interview questions", "Answer"])
+@pytest.mark.parametrize("suffix", [INVALID, UNREACHABLE])
+def test_is_placeholder_recognises_every_placeholder(label, suffix):
+    assert matching_agent.is_placeholder(f"{label} {suffix}")
+
+
+@pytest.mark.parametrize("text", [
+    GOOD, None, "", "Report unavailable", "Report unavailable: the model returned an invalid answer. Also...",
+    "Note: Report unavailable: the model could not be reached",
+])
+def test_is_placeholder_rejects_other_text(text):
+    assert not matching_agent.is_placeholder(text)
+
+
+def test_final_recommendation_skips_candidates_without_a_report(llm, capsys):
+    rec = '{"recommendation": "hire", "confidence": "high", "justification": "Strong fit."}'
+    prompts = llm(rec)  # only one LLM call is expected
+    s = state()
+    s["candidate_shortlist"][0]["detailed_report"] = f"Report {INVALID}"
+    s["candidate_shortlist"][1]["detailed_report"] = f"Report {UNREACHABLE}"
+    out = matching_agent.final_recommendation(s)["candidate_shortlist"]
+    assert len(prompts) == 1 and "Cand2 Smith" in prompts[0]
+    assert out[0]["final_verdict"] == out[1]["final_verdict"] == {
+        "recommendation": "unknown", "confidence": "low",
+        "justification": "Could not generate recommendation: candidate report unavailable"}
+    assert out[0]["final_verdict"] is not out[1]["final_verdict"]
+    assert out[2]["final_verdict"]["recommendation"] == "hire"
+    assert "Cand0 Smith: report unavailable, skipping LLM call" in capsys.readouterr().out
