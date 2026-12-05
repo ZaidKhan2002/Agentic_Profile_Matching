@@ -251,7 +251,7 @@ def run_report(case, requirements, inner):
         lambda: matching_agent.generate_report(state)["candidate_shortlist"][0]["detailed_report"], inner)
     if rec.errors:
         return no_answer(rec, out)
-    return entry(*judge_text(out, rec.replies, phrases, "rejected by looks_bad"), rec, out)
+    return entry(*judge_text(out, rec.replies, phrases, "rejected by the output checks (looks_bad / leaks_prompt)"), rec, out)
 
 
 def run_final(case, requirements, inner):
