@@ -59,7 +59,7 @@ The JD is embedded and the 40 nearest chunks are fetched. Chunks are grouped per
 
 ## Gotchas and known discrepancies
 
-- **Refined requirements do not reach the search.** `search_resumes` writes the raw JD text to `temp_jd.txt` (git-ignored, overwritten on every run) and calls `match_resumes_to_job`, which re-derives must-have skills and minimum years from the JD text with regex. Changes in `state["requirements"]` (for example "only need 3+ years") affect only the LLM prompts in `generate_report`, `final_recommendation` and `interview_questions`, not filtering or scoring. Fixing this means passing the requirements into the matcher.
+- **Refined requirements reach the search.** `search_resumes` passes `state["requirements"]` (as a `Requirements` model) into `match()`, so refinements change filtering and scoring. `match_resumes_to_job` is only a wrapper that re-derives requirements from a JD file.
 - The `research` intent re-runs the same search on the same JD; no new input feeds it.
 - `strip_json_fence()` must be applied before every `json.loads` on LLM output. For new JSON outputs use `call_llm_structured(prompt, Model, fallback=...)` with a Pydantic model in `agent_schemas.py`: it does fence stripping, validation and one retry with the error appended. That error text must never quote the model's reply (resume text can carry prompt injection). The model also sometimes returns a moderation tag such as `"User Safety: safe"` instead of content; `looks_bad()` detects it (anywhere in a reply under 200 chars) and the nodes retry once.
 - Free-text nodes use `call_llm_text(prompt, min_len, label)`: one checked retry, then a `"<label> unavailable: ..."` placeholder (also on `LLMError`). A bad answer is never stored as `detailed_report`.
