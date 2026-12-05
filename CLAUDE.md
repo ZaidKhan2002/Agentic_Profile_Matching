@@ -35,14 +35,14 @@ Offline tests (mocked LLM and `time.sleep`, no API keys needed): `python3 -m pyt
 `AgentState` (TypedDict): `conversation_history`, `job_description`, `requirements`, `candidate_shortlist`, `last_user_message`, `next_action`. Nodes return partial dicts that LangGraph merges into the state.
 
 ```
-START → parse_jd → extract_requirements → search_resumes → generate_report → final_recommendation → human_feedback
+START → parse_jd (or human_feedback when resuming after an error) → extract_requirements → search_resumes → generate_report → final_recommendation → human_feedback
 human_feedback --(LLM-classified next_action)--> extract_requirements | search_resumes | compare | interview_questions | explain | END
 compare / interview_questions / explain → human_feedback
 ```
 
 - The initial `last_user_message` is hard-coded to `job_descriptions/jd_01.txt`. `parse_jd` reads it as a file if it ends in `.txt` and exists; otherwise it treats the message as JD text.
 - `human_feedback` calls `input()` directly. The intent label is normalised by `normalise_intent()`; an unrecognized one is retried once with the allowed list, then falls back to `explain` (also on `LLMError`).
-- `recursion_limit` is 50, which caps how many turns a session can last.
+- The CLI runs through `run_cli()`, which streams the graph and keeps the last good state. On any unexpected error, or on `GraphRecursionError` (`recursion_limit` is 50 per run), it prints a message and restarts the graph at `human_feedback` (`START` routes there when `next_action == "resume"`), so the session continues. Ctrl-C or EOF on input ends it.
 - The shortlist has top 10 candidates. `final_recommendation` adds `final_verdict` to only the top 5.
 - Candidates are picked out of user messages by matching their **first name** as a substring (`compare`, `interview_questions`).
 

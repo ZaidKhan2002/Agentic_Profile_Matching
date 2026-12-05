@@ -7,6 +7,7 @@ from typing import TypedDict, List, Dict, Literal, get_args, get_origin
 import openai
 from openai import OpenAI
 from pydantic import ValidationError
+from langgraph.errors import GraphRecursionError
 from langgraph.graph import StateGraph, START, END
 
 from agent_schemas import RecommendationOut, RequirementsOut
@@ -554,6 +555,14 @@ def final_recommendation(state: AgentState) -> AgentState:
 def route_after_feedback(state: AgentState) -> str:
     return state["next_action"]
 
+
+RESUME = "resume"  # next_action value that makes the graph start at human_feedback
+
+
+def route_start(state: AgentState) -> str:
+    """A normal run starts by reading the JD; after an error the CLI resumes at human_feedback."""
+    return "human_feedback" if state.get("next_action") == RESUME else "parse_jd"
+
 graph = StateGraph(AgentState)
 
 graph.add_node("parse_jd", parse_jd)
@@ -565,7 +574,7 @@ graph.add_node("compare", compare_candidates)
 graph.add_node("interview_questions", generate_interview_questions)
 graph.add_node("explain", explain_ranking)
 graph.add_node("final_recommendation", final_recommendation)
-graph.add_edge(START, "parse_jd")
+graph.add_conditional_edges(START, route_start, {"parse_jd": "parse_jd", "human_feedback": "human_feedback"})
 graph.add_edge("parse_jd", "extract_requirements")
 graph.add_edge("extract_requirements", "search_resumes")
 graph.add_edge("search_resumes", "generate_report")
@@ -592,6 +601,34 @@ graph.add_edge("explain", "human_feedback")
 
 app = graph.compile()
 
+RECURSION_LIMIT = 50
+
+
+def run_cli(initial_state, recursion_limit=RECURSION_LIMIT):
+    """
+    Runs the conversation. If a step fails with an unexpected error, or the graph hits its step
+    limit, prints a clear message and resumes at human_feedback with the last good state, so the
+    session continues. Ctrl-C or closed input (EOF) ends the session. Returns the final state.
+    """
+    state = initial_state
+    while True:
+        try:
+            # "values" yields the full state after every step, so `state` is always the last good one
+            for state in app.stream(state, config={"recursion_limit": recursion_limit}, stream_mode="values"):
+                pass
+            return state
+        except (KeyboardInterrupt, EOFError):
+            print("\n[session] Input closed, ending the session.")
+            return state
+        except GraphRecursionError:
+            print(f"\n[session] Reached the step limit ({recursion_limit}) for this run; "
+                  f"continuing the session. Type 'done' to finish.")
+        except Exception as error:
+            print(f"\n[error] The last step failed: {type(error).__name__}: {error}")
+            print("[error] Your session is still open. Try again, ask something else, or type 'done'.")
+        state = {**state, "next_action": RESUME}
+
+
 if __name__ == "__main__":
     initial_state = {
         "conversation_history": [],
@@ -602,7 +639,7 @@ if __name__ == "__main__":
         "next_action": ""
     }
 
-    final_state = app.invoke(initial_state, config={"recursion_limit": 50})
+    final_state = run_cli(initial_state)
 
     print("\nTop 5 candidates with final recommendations:")
     for c in final_state["candidate_shortlist"][:5]:

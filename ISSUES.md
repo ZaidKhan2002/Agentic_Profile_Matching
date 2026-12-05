@@ -20,12 +20,6 @@ Routing to `search_resumes` from `human_feedback` re-runs the identical query on
 
 **Fix:** match on whole words, and fall back to full name or rank number when a name is ambiguous.
 
-## Session length capped by `recursion_limit`
-
-`recursion_limit=50` counts every node visit, so a long conversation ends with a `GraphRecursionError` instead of a clean exit.
-
-**Fix:** catch the error and end the session gracefully, or raise the limit.
-
 ## Free-tier rate limiting
 
 Every node makes about one LLM call per candidate on each turn. The `openrouter/free` tier runs out quickly.
