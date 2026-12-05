@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude Code when working in this repository. See `Readme.md` for the user-facing overview.
+Guidance for Claude Code when working in this repository. See `README.md` for the user-facing overview.
 
 ## What this is
 
