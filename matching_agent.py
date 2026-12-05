@@ -196,6 +196,26 @@ def call_llm_structured(prompt, model, max_retries=1, fallback=None):
     raise StructuredOutputError(f"{name}: {reason}: {problem}") from cause
 
 
+def call_llm_text(prompt, min_len=15, label="Answer"):
+    """
+    Free-text answer, checked with looks_bad. One retry, and the retry is checked too.
+    Returns "<label> unavailable: ..." instead of a bad answer, or when the LLM is unreachable.
+    Logs never quote the bad answer.
+    """
+    for attempt in (1, 2):
+        try:
+            text = call_llm(prompt)
+        except LLMError as error:
+            print(f"[llm] {label}: LLM unavailable ({_short(str(error))}), using placeholder")
+            return f"{label} unavailable: the model could not be reached"
+        if not looks_bad(text, min_len=min_len):
+            return text
+        if attempt == 1:
+            print(f"[llm] {label}: invalid answer (attempt 1/2), retrying")
+    print(f"[llm] {label}: invalid answer after 2 attempts, using placeholder")
+    return f"{label} unavailable: the model returned an invalid answer"
+
+
 def strip_json_fence(text):
     """
     Removes markdown code fences (```json ... ``` or ``` ... ```) that LLMs
@@ -334,14 +354,8 @@ def generate_report(state: AgentState) -> AgentState:
 
         Be concise and specific."""
 
-        report = call_llm(prompt)
-
-        # sanity check: reject suspiciously short or clearly-invalid responses, retry once
-        if looks_bad(report, min_len=30):
-            print(f"[generate_report] Suspicious response for {candidate['candidate_name']}, retrying: {report!r}")
-            report = call_llm(prompt)
-
-        candidate["detailed_report"] = report
+        # a checked answer or an explicit placeholder; never a bad answer
+        candidate["detailed_report"] = call_llm_text(prompt, min_len=30, label="Report")
         print(f"[generate_report] Report generated for {candidate['candidate_name']}")
 
     return {"candidate_shortlist": shortlist}
@@ -430,7 +444,7 @@ def compare_candidates(state: AgentState) -> AgentState:
 
 {comparison_data}"""
 
-    comparison_result = call_llm(prompt)
+    comparison_result = call_llm_text(prompt, min_len=30, label="Comparison")
     print(f"[compare_candidates] Compared {len(candidates_to_compare)} candidates")
 
     state["conversation_history"].append({"role": "assistant", "content": comparison_result})
@@ -458,7 +472,7 @@ def generate_interview_questions(state: AgentState) -> AgentState:
 
 Format as a numbered list."""
 
-    questions = call_llm(prompt)
+    questions = call_llm_text(prompt, min_len=30, label="Interview questions")
     print(f"[generate_interview_questions] Generated for {candidate['candidate_name']}")
 
     state["conversation_history"].append({"role": "assistant", "content": questions})
@@ -488,7 +502,7 @@ def explain_ranking(state: AgentState) -> AgentState:
     User's question: "{user_msg}"
     """
 
-    answer = call_llm(prompt)
+    answer = call_llm_text(prompt, min_len=15, label="Answer")
     print(f"[explain_ranking] Answered question")
 
     state["conversation_history"].append({"role": "assistant", "content": answer})
