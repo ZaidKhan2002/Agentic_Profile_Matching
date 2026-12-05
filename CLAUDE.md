@@ -41,7 +41,7 @@ compare / interview_questions / explain → human_feedback
 ```
 
 - The initial `last_user_message` is hard-coded to `job_descriptions/jd_01.txt`. `parse_jd` reads it as a file if it ends in `.txt` and exists; otherwise it treats the message as JD text.
-- `human_feedback` calls `input()` directly. An unrecognized intent label falls back to `explain`.
+- `human_feedback` calls `input()` directly. The intent label is normalised by `normalise_intent()`; an unrecognized one is retried once with the allowed list, then falls back to `explain` (also on `LLMError`).
 - `recursion_limit` is 50, which caps how many turns a session can last.
 - The shortlist has top 10 candidates. `final_recommendation` adds `final_verdict` to only the top 5.
 - Candidates are picked out of user messages by matching their **first name** as a substring (`compare`, `interview_questions`).

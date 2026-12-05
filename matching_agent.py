@@ -1,3 +1,4 @@
+import copy
 import os
 import re
 import json
@@ -8,6 +9,7 @@ from openai import OpenAI
 from pydantic import ValidationError
 from langgraph.graph import StateGraph, START, END
 
+from agent_schemas import RecommendationOut, RequirementsOut
 from rag_engine.job_matcher import match
 from rag_engine.models import Requirements
 from file_assistant.fs_tool import read_file
@@ -275,24 +277,23 @@ Return the full updated JSON with this exact structure:
 
 Return ONLY the JSON, no other text."""
 
-    response = call_llm(prompt)
+    # fallback: keep what we had (a copy, so the state's dict is never mutated), or empty defaults
+    fallback = (
+        copy.deepcopy(existing_requirements) if existing_requirements
+        else {"must_have_skills": [], "nice_to_have_skills": [], "min_years_experience": 0}
+    )
+    result = call_llm_structured(prompt, RequirementsOut, fallback=fallback)
 
-    # Strip any markdown code fences that might have been added
-    response = strip_json_fence(response)
-
-    try:
-        requirements = json.loads(response)
+    if isinstance(result, RequirementsOut):
+        requirements = result.model_dump()
         # safety net: don't let a refinement silently wipe fields that had values before
         if existing_requirements:
             for key in ["must_have_skills", "nice_to_have_skills"]:
                 if not requirements.get(key) and existing_requirements.get(key):
                     print(f"[extract_requirements] '{key}' was unexpectedly emptied — restoring previous value")
-                    requirements[key] = existing_requirements[key]
-    except json.JSONDecodeError:
-        print(f"[extract_requirements] Failed to parse LLM response as JSON: {response}")
-        requirements = existing_requirements if existing_requirements else {
-            "must_have_skills": [], "nice_to_have_skills": [], "min_years_experience": 0
-        }
+                    requirements[key] = list(existing_requirements[key])
+    else:
+        requirements = result
 
     print(f"[extract_requirements] {requirements}")
     return {"requirements": requirements}
@@ -345,6 +346,20 @@ def generate_report(state: AgentState) -> AgentState:
 
     return {"candidate_shortlist": shortlist}
 
+VALID_INTENTS = ["refine_requirements", "research", "compare", "interview_questions", "explain", "end"]
+
+
+def normalise_intent(label):
+    """'**Interview Questions.**' -> 'interview_questions'. Strips case, quotes, markdown and
+    punctuation, and turns spaces/hyphens into underscores."""
+    if not isinstance(label, str):
+        return ""
+    text = label.strip().lower()
+    text = re.sub(r"[^\w\s-]", "", text)       # quotes, backticks, *, ., !, : ...
+    text = re.sub(r"[\s-]+", "_", text.strip())
+    return text.strip("_")
+
+
 def human_feedback(state: AgentState) -> AgentState:
     """
     Gets the next user message and classifies intent using the LLM.
@@ -369,11 +384,24 @@ def human_feedback(state: AgentState) -> AgentState:
 
     Respond with ONLY the category name, nothing else."""
 
-    classification = call_llm(prompt).strip().lower()
+    retry_prompt = (prompt + "\n\nYour previous answer was not one of the allowed categories. "
+                    "Respond with exactly one of: " + ", ".join(VALID_INTENTS) + " — nothing else.")
+    classification = None
+    for attempt, current_prompt in enumerate([prompt, retry_prompt], start=1):
+        try:
+            label = normalise_intent(call_llm(current_prompt))
+        except LLMError as error:
+            print(f"[human_feedback] LLM unavailable ({error}), defaulting to 'explain'")
+            classification = "explain"
+            break
+        if label in VALID_INTENTS:
+            classification = label
+            break
+        if attempt == 1:
+            print("[human_feedback] Unrecognized intent, retrying with the allowed list")
 
-    valid_actions = ["refine_requirements", "research", "compare", "interview_questions", "explain", "end"]
-    if classification not in valid_actions:
-        print(f"[human_feedback] Unrecognized classification '{classification}', defaulting to 'explain'")
+    if classification is None:
+        print("[human_feedback] Unrecognized intent after retry, defaulting to 'explain'")
         classification = "explain"
 
     print(f"[human_feedback] Classified as: {classification}")
@@ -498,17 +526,11 @@ def final_recommendation(state: AgentState) -> AgentState:
 
     Return ONLY the JSON."""
 
-        response = call_llm(prompt)
-
-        if looks_bad(response):
-            print(f"[final_recommendation] Suspicious response for {candidate['candidate_name']}, retrying: {response!r}")
-            response = call_llm(prompt)
-
-        try:
-            verdict = json.loads(strip_json_fence(response))
-        except json.JSONDecodeError:
-            print(f"[final_recommendation] Failed to parse for {candidate['candidate_name']}: {response}")
-            verdict = {"recommendation": "unknown", "confidence": "low", "justification": "Could not generate recommendation"}
+        # built here, not via RecommendationOut: the LLM itself may never answer "unknown"
+        fallback = {"recommendation": "unknown", "confidence": "low",
+                    "justification": "Could not generate recommendation"}
+        result = call_llm_structured(prompt, RecommendationOut, fallback=fallback)
+        verdict = result.model_dump() if isinstance(result, RecommendationOut) else result
 
         candidate["final_verdict"] = verdict
         print(f"[final_recommendation] {candidate['candidate_name']}: {verdict['recommendation']} ({verdict['confidence']})")
