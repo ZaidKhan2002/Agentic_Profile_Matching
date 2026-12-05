@@ -2,9 +2,10 @@ import os
 import re
 import json
 import time
-from typing import TypedDict, List, Dict
+from typing import TypedDict, List, Dict, Literal, get_args, get_origin
 import openai
 from openai import OpenAI
+from pydantic import ValidationError
 from langgraph.graph import StateGraph, START, END
 
 from rag_engine.job_matcher import match
@@ -91,6 +92,107 @@ def looks_bad(text, min_len=15):
     if len(stripped) < min_len:
         return True
     return len(stripped) < _MODERATION_TAG_MAX_LEN and bool(_MODERATION_TAG.search(stripped))
+
+class StructuredOutputError(Exception):
+    """No valid structured reply and no fallback. __cause__ is the last parse,
+    validation or LLMError, when there was one."""
+
+
+class _InvalidReply(Exception):
+    """Internal: a reply that cannot be used. The message never quotes the reply."""
+
+
+_STRUCTURED_ERROR_MAX_LEN = 300
+_TYPE_NAMES = {str: "string", int: "integer", float: "number", bool: "boolean"}
+_JSON_TYPE_NAMES = {list: "array", str: "string", int: "number", float: "number",
+                    bool: "boolean", type(None): "null"}
+
+
+def _short(text):
+    return text if len(text) <= _STRUCTURED_ERROR_MAX_LEN else text[:_STRUCTURED_ERROR_MAX_LEN - 3] + "..."
+
+
+def _describe_type(annotation):
+    origin, args = get_origin(annotation), get_args(annotation)
+    if origin is Literal:
+        return "one of " + ", ".join(json.dumps(a) for a in args)
+    if origin is list:
+        return f"list of {_describe_type(args[0])}s"
+    return _TYPE_NAMES.get(annotation, getattr(annotation, "__name__", str(annotation)))
+
+
+def _describe_keys(model):
+    lines = []
+    for name, field in model.model_fields.items():
+        kind = _describe_type(field.annotation)
+        if any(getattr(m, "ge", None) is not None for m in field.metadata):
+            kind += " >= " + str(next(m.ge for m in field.metadata if getattr(m, "ge", None) is not None))
+        lines.append(f'- "{name}": {kind}' + ("" if field.is_required() else " (optional)"))
+    return "\n".join(lines)
+
+
+def _summarize_validation(error):
+    # include_input=False: never copy what the model wrote back into the next prompt
+    parts = []
+    for e in error.errors(include_url=False, include_input=False, include_context=False):
+        where = ".".join(str(p) for p in e["loc"]) or "reply"
+        parts.append(f"{where}: {e['msg']}")
+    return "; ".join(parts)
+
+
+def _parse_structured(raw, model):
+    """Returns a validated model instance or raises _InvalidReply with a reply-free summary."""
+    if looks_bad(raw):
+        raise _InvalidReply("the reply was empty, too short, or a moderation label instead of JSON")
+    try:
+        data = json.loads(strip_json_fence(raw))
+    except json.JSONDecodeError as error:
+        raise _InvalidReply(f"not valid JSON ({error.msg} at line {error.lineno} column {error.colno})") from error
+    if not isinstance(data, dict):
+        raise _InvalidReply(f"expected a JSON object, got a JSON {_JSON_TYPE_NAMES.get(type(data), 'value')}")
+    try:
+        return model.model_validate(data)
+    except ValidationError as error:
+        raise _InvalidReply(_summarize_validation(error)) from error
+
+
+def _structured_retry_note(problem, model):
+    return (f"\n\nYour previous reply could not be used: {problem}\n"
+            f"Return ONLY a JSON object with these keys:\n{_describe_keys(model)}")
+
+
+def call_llm_structured(prompt, model, max_retries=1, fallback=None):
+    """
+    Asks for JSON and validates it against a Pydantic `model`. A reply that is not JSON, not an
+    object, the wrong shape, or flagged by looks_bad is retried up to max_retries times, with the
+    error and the required keys appended to the prompt. If no valid reply is obtained (or the LLM
+    is unavailable), returns `fallback` when given, otherwise raises StructuredOutputError.
+    The fallback is returned as-is, unvalidated.
+    """
+    name = model.__name__
+    attempts = max_retries + 1
+    current_prompt = prompt
+    for attempt in range(1, attempts + 1):
+        try:
+            raw = call_llm(current_prompt)
+        except LLMError as error:
+            # call_llm already retried transport errors; don't multiply them
+            problem, cause, reason = _short(str(error)), error, "LLM unavailable"
+            break
+        try:
+            return _parse_structured(raw, model)
+        except _InvalidReply as invalid:
+            problem, cause = _short(str(invalid)), invalid.__cause__
+            reason = f"no valid reply after {attempt} attempt{'s' if attempt > 1 else ''}"
+        if attempt < attempts:
+            print(f"[llm] {name}: invalid reply (attempt {attempt}/{attempts}), retrying: {problem}")
+            current_prompt = prompt + _structured_retry_note(problem, model)
+
+    if fallback is not None:
+        print(f"[llm] {name}: {reason}, using fallback: {problem}")
+        return fallback
+    raise StructuredOutputError(f"{name}: {reason}: {problem}") from cause
+
 
 def strip_json_fence(text):
     """
