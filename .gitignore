@@ -6,15 +6,19 @@ __pycache__/
 
 # Overwritten by search_resumes on every run
 temp_jd.txt
-<<<<<<< HEAD
-.vscode/
-eval/.cache/
-.env
-=======
 
-# Eval embedding cache (Cohere query embeddings)
+# Eval caches: Cohere query embeddings, injection-eval run state
 eval/.cache/
-.vscode/
+
+# Local scratch output from earlier runs
 after.json
 baseline.json
->>>>>>> fix/robust-llm-calls
+
+# Secrets: copy .env.example to .env
+.env
+
+# Tooling
+.venv/
+.pytest_cache/
+.ruff_cache/
+.vscode/
