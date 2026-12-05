@@ -1,5 +1,3 @@
-
-
 TITLE
 Full Stack Developer
 

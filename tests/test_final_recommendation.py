@@ -1,15 +1,10 @@
 """Regression test: final_recommendation must call the LLM once per candidate,
 retrying only when the response looks bad. No network calls are made."""
 import json
-import os
 import unittest
 from unittest import mock
 
-# matching_agent builds its OpenAI client at import; a dummy key is enough
-# because call_llm is mocked below.
-os.environ.setdefault("OPENROUTER_API_KEY", "test-dummy-key")
-
-import matching_agent  # noqa: E402
+import matching_agent
 
 GOOD = json.dumps({"recommendation": "hire", "confidence": "high", "justification": "Strong fit."})
 

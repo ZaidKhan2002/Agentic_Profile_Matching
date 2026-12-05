@@ -6,6 +6,15 @@ __pycache__/
 
 # Overwritten by search_resumes on every run
 temp_jd.txt
+<<<<<<< HEAD
 .vscode/
 eval/.cache/
 .env
+=======
+
+# Eval embedding cache (Cohere query embeddings)
+eval/.cache/
+.vscode/
+after.json
+baseline.json
+>>>>>>> fix/robust-llm-calls

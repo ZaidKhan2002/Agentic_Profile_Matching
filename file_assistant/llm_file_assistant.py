@@ -100,50 +100,82 @@ tools = [
     }
 ]
 
+def _read_file_tool(filepath):
+    # the tool schema says "filepath"; fs_tool.read_file names its parameter text_file
+    return read_file(filepath)
+
+
 available_functions = {
-    "read_file": read_file,
+    "read_file": _read_file_tool,
     "list_files": list_files,
     "write_file": write_file,
     "search_in_file": search_in_file
 }
 
+MODEL = "openrouter/free"
+MAX_TOOL_ITERATIONS = 5
+
+
+def _tool_error(message):
+    print(f"[run_query] Tool error: {message}")
+    return {"success": False, "error": message}
+
+
+def _run_tool_call(tool_call):
+    """Runs one tool call. Never raises: problems come back as {"success": False, "error": ...}
+    so the model can see what went wrong and try again."""
+    name = tool_call.function.name
+    function_to_call = available_functions.get(name)
+    if function_to_call is None:
+        return _tool_error(f"unknown tool {str(name)[:50]!r}; available tools: {', '.join(available_functions)}")
+
+    try:
+        args = json.loads(tool_call.function.arguments or "{}")
+    except (json.JSONDecodeError, TypeError) as e:
+        detail = f"{e.msg} at line {e.lineno} column {e.colno}" if isinstance(e, json.JSONDecodeError) else str(e)
+        return _tool_error(f"arguments for {name} are not valid JSON ({detail})")
+    if not isinstance(args, dict):
+        return _tool_error(f"arguments for {name} must be a JSON object, got {type(args).__name__}")
+
+    try:
+        return function_to_call(**args)
+    except Exception as e:  # a tool bug or bad arguments must not end the conversation
+        return _tool_error(f"{name} failed: {type(e).__name__}: {e}")
+
+
 def run_query(user_query):
     messages = [{"role": "user", "content": user_query}]
+    client = _get_client()
 
-    response = _get_client().chat.completions.create(
-        model="openrouter/free",
-        messages=messages,
-        tools=tools
-    )
+    # let the model call tools until it answers, for at most MAX_TOOL_ITERATIONS rounds
+    for _ in range(MAX_TOOL_ITERATIONS):
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=messages,
+            tools=tools
+        )
+        message = response.choices[0].message
 
-    message = response.choices[0].message
+        if not message.tool_calls:
+            print(message.content)
+            return
 
-    if message.tool_calls:
         messages.append(message)
-
         for tool_call in message.tool_calls:
-            function_name = tool_call.function.name
-            function_args = json.loads(tool_call.function.arguments)
-            function_to_call = available_functions[function_name]
-
-            result = function_to_call(**function_args)
-
+            result = _run_tool_call(tool_call)
             messages.append({
                 "role": "tool",
                 "tool_call_id": tool_call.id,
                 "content": json.dumps(result, default=str)
             })
 
-        second_response = _get_client().chat.completions.create(
-            model="openrouter/free",
-            messages=messages
-        )
-
-        print(second_response.choices[0].message.content)
-
-    else:
-        print(message.content)
-
+    # out of rounds: ask once more without tools so the model has to answer
+    print(f"[run_query] Reached {MAX_TOOL_ITERATIONS} tool rounds, asking for a final answer without tools")
+    final_response = client.chat.completions.create(
+        model=MODEL,
+        messages=messages
+    )
+    print(final_response.choices[0].message.content)
 
 
 if __name__ == "__main__":
